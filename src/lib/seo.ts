@@ -1,4 +1,4 @@
-const SITE_URL = "https://joatkenya.com";
+const SITE_URL = "https://joat-global.com";
 const SITE_NAME = "J.O.A.T.";
 const DEFAULT_IMAGE = `${SITE_URL}/joat-logo.png`;
 
@@ -119,7 +119,7 @@ export const organizationJsonLd = {
 
 /**
  * WebSite JSON-LD with SearchAction — unlocks the Google "sitelinks search
- * box" (a search input under the joatkenya.com result in SERPs). Even though
+ * box" (a search input under the joat-global.com result in SERPs). Even though
  * we don't have a search route yet, the `?q=` template gives Google enough.
  */
 export const websiteJsonLd = {

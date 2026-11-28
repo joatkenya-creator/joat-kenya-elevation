@@ -7,7 +7,7 @@ import { BackToTop } from "@/components/site/BackToTop";
 import { breadcrumbJsonLd, faqPageJsonLd, seo } from "@/lib/seo";
 import { CONSULTATIONS, CONSULTATION_FAQS } from "@/data/kenya-consultation";
 
-const SITE_URL = "https://joatkenya.com";
+const SITE_URL = "https://joat-global.com";
 const PATH = "/kenya-consultation";
 
 /**

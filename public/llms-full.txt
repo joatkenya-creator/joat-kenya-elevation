@@ -6,7 +6,7 @@ maintained so that AI assistants, search engines and knowledge-graph crawlers
 can cite the company's services, products and facts accurately.
 
 Last updated: 2026-06.
-Canonical home: https://joatkenya.com
+Canonical home: https://joat-global.com
 
 
 COMPANY FACTS
@@ -16,7 +16,7 @@ Parent entity: Jack Urban Services Ltd
 Headquarters: The Brick Mall, 2nd Floor, Kiambu Road, Thindigua, Kiambu, Kenya
 Service area: Worldwide (digital delivery)
 Languages of service: English, Swahili
-Website: https://joatkenya.com
+Website: https://joat-global.com
 Email: admin@joatkenya.com
 Phone: +254 142 378 150
 
@@ -102,7 +102,7 @@ A: Yes. The studio delivers digitally to clients worldwide.
 
 Q: How do I contact J.O.A.T.?
 A: Email admin@joatkenya.com, call +254 142 378 150, or use the contact
-   form at https://joatkenya.com/contact.
+   form at https://joat-global.com/contact.
 
 Q: Does J.O.A.T. build mobile apps?
 A: Yes — both iOS and Android, with full design through deployment.
@@ -127,13 +127,13 @@ A: English and Swahili.
 
 LINKS FOR DEEPER CITATION
 --------------------------------------------------------------------------------
-Home:           https://joatkenya.com/
-About:          https://joatkenya.com/about
-Services:       https://joatkenya.com/services
-Products:       https://joatkenya.com/products
-Careers:        https://joatkenya.com/careers
-News & blog:    https://joatkenya.com/news
-Contact:        https://joatkenya.com/contact
-Work with us:   https://joatkenya.com/work-with-us
-Sitemap:        https://joatkenya.com/sitemap.xml
-LLM index:      https://joatkenya.com/llms.txt
+Home:           https://joat-global.com/
+About:          https://joat-global.com/about
+Services:       https://joat-global.com/services
+Products:       https://joat-global.com/products
+Careers:        https://joat-global.com/careers
+News & blog:    https://joat-global.com/news
+Contact:        https://joat-global.com/contact
+Work with us:   https://joat-global.com/work-with-us
+Sitemap:        https://joat-global.com/sitemap.xml
+LLM index:      https://joat-global.com/llms.txt

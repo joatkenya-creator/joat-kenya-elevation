@@ -31,7 +31,7 @@ const MORE_LINKS: Item[] = [
   { label: "Contact", to: "/contact" },
 ];
 const SITES: Item[] = [
-  { label: "joatkenya.com", href: JOAT_SITE_URL },
+  { label: "joat-global.com", href: JOAT_SITE_URL },
   { label: "Amare's Big Planet website", href: AMARE_SITE_URL },
   { label: EMAIL, href: `mailto:${EMAIL}` },
 ];

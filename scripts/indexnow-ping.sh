@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Ping the IndexNow API after a deploy so Bing / Yandex / Naver / Seznam /
-# Mojeek re-crawl joatkenya.com immediately (instead of waiting days).
+# Mojeek re-crawl joat-global.com immediately (instead of waiting days).
 #
 # Usage:
 #   bash scripts/indexnow-ping.sh             # ping the sitemap roots
@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-HOST="joatkenya.com"
+HOST="joat-global.com"
 KEY="5ceed5108110e5cbf985ad0c264fc4bcda5508720d7145cfd5328e6a74a0c979"
 KEY_LOCATION="https://${HOST}/${KEY}.txt"
 

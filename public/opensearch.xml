@@ -4,8 +4,8 @@
   <ShortName>JOAT</ShortName>
   <Description>Search JOAT — software, AI, marketing, animation, BioBiz and Majobo Kenya.</Description>
   <InputEncoding>UTF-8</InputEncoding>
-  <Image width="32" height="32" type="image/png">https://joatkenya.com/joat-logo.png</Image>
-  <Url type="text/html" method="get" template="https://joatkenya.com/?q={searchTerms}"/>
-  <Url type="application/opensearchdescription+xml" rel="self" template="https://joatkenya.com/opensearch.xml"/>
-  <moz:SearchForm>https://joatkenya.com/</moz:SearchForm>
+  <Image width="32" height="32" type="image/png">https://joat-global.com/joat-logo.png</Image>
+  <Url type="text/html" method="get" template="https://joat-global.com/?q={searchTerms}"/>
+  <Url type="application/opensearchdescription+xml" rel="self" template="https://joat-global.com/opensearch.xml"/>
+  <moz:SearchForm>https://joat-global.com/</moz:SearchForm>
 </OpenSearchDescription>

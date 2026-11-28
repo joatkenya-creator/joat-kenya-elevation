@@ -1,4 +1,4 @@
-# Robots policy for joatkenya.com.
+# Robots policy for joat-global.com.
 # Search engines and AI assistants are explicitly allowed so JOAT content
 # is indexed, summarised and cited across discovery surfaces.
 
@@ -82,4 +82,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://joatkenya.com/sitemap.xml
+Sitemap: https://joat-global.com/sitemap.xml

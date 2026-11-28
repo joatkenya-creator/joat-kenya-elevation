@@ -8,7 +8,7 @@ export const Route = createFileRoute("/terms")({
     seo({
       title: "Terms of Use | JOAT",
       description:
-        "The terms under which you may use joatkenya.com and the products offered by J.O.A.T.",
+        "The terms under which you may use joat-global.com and the products offered by J.O.A.T.",
       path: "/terms",
     }),
 });
@@ -34,7 +34,7 @@ function TermsPage() {
         <section>
           <h2 className="text-xl font-bold text-foreground mb-2">1. Agreement</h2>
           <p>
-            By accessing joatkenya.com or any of the products offered by J.O.A.T. (Jack of All
+            By accessing joat-global.com or any of the products offered by J.O.A.T. (Jack of All
             Trades Kenya, "JOAT", "we"), you agree to these terms. If you don't agree, please stop
             using the site.
           </p>

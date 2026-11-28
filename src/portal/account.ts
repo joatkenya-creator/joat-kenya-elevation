@@ -130,7 +130,7 @@ const ERRORS: Record<string, string> = {
   reason_required: "Add a reason. It's kept in the activity log, not shown to the ambassador.",
   not_approved: "You can create links once your membership is approved.",
   invalid_destination:
-    "Links can only point to amaresbigplanet.com or the Amare shop (joatkenya.com for JOAT Global).",
+    "Links can only point to amaresbigplanet.com or the Amare shop (joat-global.com for JOAT Global).",
   invalid_campaign: "Campaign labels use lowercase letters, numbers and dashes (up to 40).",
   link_exists: "You already have a link for that page and campaign.",
   link_not_found: "That link no longer exists. Refresh and try again.",

@@ -7,7 +7,7 @@ import { BackToTop } from "@/components/site/BackToTop";
 import { breadcrumbJsonLd, faqPageJsonLd, seo } from "@/lib/seo";
 import { realEstateVAFaqs } from "@/data/real-estate-va";
 
-const SITE_URL = "https://joatkenya.com";
+const SITE_URL = "https://joat-global.com";
 
 const realEstateVAServiceJsonLd = {
   "@context": "https://schema.org",

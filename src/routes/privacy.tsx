@@ -8,7 +8,7 @@ export const Route = createFileRoute("/privacy")({
     seo({
       title: "Privacy Policy | JOAT",
       description:
-        "How J.O.A.T. collects, uses, stores, and protects information shared through joatkenya.com and our products.",
+        "How J.O.A.T. collects, uses, stores, and protects information shared through joat-global.com and our products.",
       path: "/privacy",
     }),
 });
@@ -36,7 +36,7 @@ function PrivacyPage() {
           <p>
             J.O.A.T. ("JOAT", "we", "us") is a Kenyan digital innovation studio operating from
             The Brick Mall, 2nd Floor, Kiambu Road, Thindigua, Kenya. This policy explains what we
-            do with personal information we collect through joatkenya.com and our products (BioBiz,
+            do with personal information we collect through joat-global.com and our products (BioBiz,
             Majobo Kenya, and the Amare's Big Planet YouTube channel).
           </p>
         </section>

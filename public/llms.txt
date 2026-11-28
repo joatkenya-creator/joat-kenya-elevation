@@ -6,11 +6,11 @@ J.O.A.T. stands for "Jack of All Trades." The studio operates five service lines
 
 ## Services
 
-- [Software Development](https://joatkenya.com/services): Mobile apps (iOS, Android), web applications and AI-integrated products. Stack: TypeScript, React, Node, Supabase, Postgres. Reference build: BioBiz.
-- [Digital Marketing](https://joatkenya.com/services): Generative campaign creative, organic content and paid social across Instagram, TikTok, LinkedIn and Facebook.
-- [Media & Content Production](https://joatkenya.com/services): 2D and 3D animation, motion graphics, live-action video. Tooling: Blender, full studio pipeline (model → rig → animate → render).
-- [Children's Digital Education](https://joatkenya.com/services): Curriculum-aligned animated content and learning games for ages 1–8. Reference IP: Amare's Big Planet.
-- [AI Solutions](https://joatkenya.com/services): Claude, OpenAI and OpenRouter integrations. Meeting summarisation, live foreign-language translation, content generation, and agentic automation.
+- [Software Development](https://joat-global.com/services): Mobile apps (iOS, Android), web applications and AI-integrated products. Stack: TypeScript, React, Node, Supabase, Postgres. Reference build: BioBiz.
+- [Digital Marketing](https://joat-global.com/services): Generative campaign creative, organic content and paid social across Instagram, TikTok, LinkedIn and Facebook.
+- [Media & Content Production](https://joat-global.com/services): 2D and 3D animation, motion graphics, live-action video. Tooling: Blender, full studio pipeline (model → rig → animate → render).
+- [Children's Digital Education](https://joat-global.com/services): Curriculum-aligned animated content and learning games for ages 1–8. Reference IP: Amare's Big Planet.
+- [AI Solutions](https://joat-global.com/services): Claude, OpenAI and OpenRouter integrations. Meeting summarisation, live foreign-language translation, content generation, and agentic automation.
 
 ## Products
 
@@ -19,25 +19,25 @@ J.O.A.T. stands for "Jack of All Trades." The studio operates five service lines
 
 ## Insights & Articles
 
-- [How Much Does It Cost to Build a Mobile App in 2026?](https://joatkenya.com/news?article=mobile-app-development-cost-2026): Tiered cost breakdown for simple, medium and complex apps with real examples.
-- [15 AI Tools Every Small Business Should Use in 2026](https://joatkenya.com/news?article=best-ai-tools-small-business-2026): Curated AI toolset across writing, design, marketing, code, ops and support.
-- [Modern Animation Pipelines: From Storyboard to Render](https://joatkenya.com/news?article=modern-animation-pipelines): Production pipeline used in JOAT's media work.
+- [How Much Does It Cost to Build a Mobile App in 2026?](https://joat-global.com/news?article=mobile-app-development-cost-2026): Tiered cost breakdown for simple, medium and complex apps with real examples.
+- [15 AI Tools Every Small Business Should Use in 2026](https://joat-global.com/news?article=best-ai-tools-small-business-2026): Curated AI toolset across writing, design, marketing, code, ops and support.
+- [Modern Animation Pipelines: From Storyboard to Render](https://joat-global.com/news?article=modern-animation-pipelines): Production pipeline used in JOAT's media work.
 
 ## Consulting
 
-- [Kenya Market Entry & Relocation Consultation](https://joatkenya.com/kenya-consultation): Paid one-on-one sessions with the Director for people outside Kenya who are considering moving to Kenya, starting a business in Kenya, expanding an existing business into the Kenyan market, investing, hiring locally or researching East Africa. Two options: a 1-hour Kenya Discovery Consultation (deciding whether Kenya is right for you) and a 2-hour Kenya Market Entry Strategy Session (deep assessment of a specific business or investment case). Booking, date and time selection are on the page. Strategic and commercial guidance only, not legal, immigration, tax or investment advice.
+- [Kenya Market Entry & Relocation Consultation](https://joat-global.com/kenya-consultation): Paid one-on-one sessions with the Director for people outside Kenya who are considering moving to Kenya, starting a business in Kenya, expanding an existing business into the Kenyan market, investing, hiring locally or researching East Africa. Two options: a 1-hour Kenya Discovery Consultation (deciding whether Kenya is right for you) and a 2-hour Kenya Market Entry Strategy Session (deep assessment of a specific business or investment case). Booking, date and time selection are on the page. Strategic and commercial guidance only, not legal, immigration, tax or investment advice.
 
 ## Contact
 
 - Email: admin@joatkenya.com
 - Phone: +254 142 378 150
 - Address: The Brick Mall, 2nd Floor, Kiambu Road, Thindigua, Kiambu, Kenya
-- Contact form: https://joatkenya.com/contact
-- Work with us: https://joatkenya.com/work-with-us
+- Contact form: https://joat-global.com/contact
+- Work with us: https://joat-global.com/work-with-us
 
 ## Optional
 
-- [About](https://joatkenya.com/about): Company history, founding date, team approach.
-- [Careers](https://joatkenya.com/careers): Open roles and how to apply.
-- [Sitemap](https://joatkenya.com/sitemap.xml): All public URLs.
-- [Full knowledge file](https://joatkenya.com/llms-full.txt): Expanded fact sheet for AI citation.
+- [About](https://joat-global.com/about): Company history, founding date, team approach.
+- [Careers](https://joat-global.com/careers): Open roles and how to apply.
+- [Sitemap](https://joat-global.com/sitemap.xml): All public URLs.
+- [Full knowledge file](https://joat-global.com/llms-full.txt): Expanded fact sheet for AI citation.
