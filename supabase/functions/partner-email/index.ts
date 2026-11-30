@@ -18,7 +18,7 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 const FROM = Deno.env.get("EMAIL_FROM") ?? "";
 const REPLY_TO = Deno.env.get("EMAIL_REPLY_TO") || undefined;
-const PORTAL = "https://partners.joatkenya.com";
+const PORTAL = "https://partners.joat-global.com";
 const SIGN_OFF = ["", "JOAT Global Partners"];
 
 const reply = (status: number, msg: string) => new Response(msg, { status });

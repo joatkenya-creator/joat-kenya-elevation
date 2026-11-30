@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { approvalHtml, shareLines } from "../supabase/functions/_shared/approval-email.js";
 
-const PORTAL = "https://partners.joatkenya.com";
+const PORTAL = "https://partners.joat-global.com";
 const amare = shareLines({
   code: "98NXCR22",
   siteUrl: "https://amaresbigplanet.com",

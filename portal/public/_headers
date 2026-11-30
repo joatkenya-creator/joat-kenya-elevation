@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers for partners.joatkenya.com.
+# Cloudflare Pages response headers for partners.joat-global.com.
 # connect-src must name the Supabase project URL (public, same as public/.htaccess).
 # If the project changes, update it here or sign-in will be blocked by the browser.
 /*

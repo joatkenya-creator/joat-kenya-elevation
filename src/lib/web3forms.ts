@@ -350,7 +350,7 @@ export async function deliverConsultationBookingViaWeb3Forms(b: {
 }
 
 /**
- * Tell the team a partner-programme application arrived (partners.joatkenya.com).
+ * Tell the team a partner-programme application arrived (partners.joat-global.com).
  * Same key and inbox as the other forms. Best-effort: the application is
  * already saved, so a failed email never blocks the applicant.
  */

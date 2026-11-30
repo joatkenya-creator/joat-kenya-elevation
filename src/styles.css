@@ -306,7 +306,7 @@
 }
 
 /*
- * Partner portal (partners.joatkenya.com) — <html class="portal"> in portal/index.html.
+ * Partner portal (partners.joat-global.com) — <html class="portal"> in portal/index.html.
  * Remaps the shared semantic tokens to the JOAT black / gold / brown palette so every
  * portal page (forms, tables, dashboard, admin) picks it up. The public site is untouched.
  */

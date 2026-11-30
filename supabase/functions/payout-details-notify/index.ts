@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
     "For your security, new details are only used for payouts at least 7 days after a change.",
     "",
     "If you didn't make this change, reply to this email right away so we can hold your payouts,",
-    "and change your password at https://partners.joatkenya.com/login.",
+    "and change your password at https://partners.joat-global.com/login.",
     "",
     "JOAT Global Partners",
   ].join("\n");

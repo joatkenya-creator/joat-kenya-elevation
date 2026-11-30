@@ -25,7 +25,7 @@ const db = createClient(URL_, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
 const ADMIN_TOKEN = Deno.env.get("SHOPIFY_AMARE_ADMIN_TOKEN") ?? "";
 const SHOP = Deno.env.get("SHOPIFY_AMARE_SHOP_DOMAIN") ?? "wu0b1t-n6.myshopify.com";
 const API_VERSION = Deno.env.get("SHOPIFY_API_VERSION") ?? "2026-01";
-const PORTAL_ORIGINS = ["https://partners.joatkenya.com", "http://localhost:8081"];
+const PORTAL_ORIGINS = ["https://partners.joat-global.com", "http://localhost:8081"];
 
 type PlanRow = {
   profile_id: string;
