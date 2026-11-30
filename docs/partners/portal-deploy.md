@@ -1,20 +1,43 @@
 # Partner portal: setup and deployment
 
-The portal at `partners.joatkenya.com` is a second build of this repository. It shares the
+The portal at `partners.joat-global.com` is a second build of this repository. It shares the
 Supabase project with the public site but deploys separately, so a portal release never touches
-joatkenya.com.
+joat-global.com. (Until 2026-11-30 they were partners.joatkenya.com and joatkenya.com. The old
+addresses now 301 to the new ones, so older sections below still use the old names.)
 
 | | Public site | Partner portal |
 |---|---|---|
 | Entry | `index.html`, `src/main.tsx`, `src/routes/` | `portal/index.html`, `src/portal/main.tsx`, `src/portal/routes/` |
 | Dev | `npm run dev` (port 8080) | `npm run dev:portal` (port 8081) |
 | Build | `npm run build` → `dist/` | `npm run build:portal` → `dist-portal/` |
-| Hosting | Truehost (manual upload) | Cloudflare Pages |
+| Hosting | Truehost (manual upload) | Cloudflare Pages (Wrangler deploy, see below) |
 | Headers | `public/.htaccess` | `portal/public/_headers` |
 
 Type-check both with `npm run typecheck`. The two route trees use separate tsconfigs
 (`tsconfig.json` excludes `src/portal`; `tsconfig.portal.json` covers it) because each tree
 registers its own router types.
+
+## Deploying the portal
+
+Pushing to GitHub does **not** deploy the portal. Deploy it from the repo root (VS Code terminal):
+
+```powershell
+npm run build:portal
+npx wrangler pages deploy dist-portal --project-name joat-partners --branch main
+```
+
+- The first time on a computer, run `npx wrangler login` first (it opens the browser).
+- The output must include **"Uploading Functions bundle"**. Wrangler picks up `functions/` from
+  the repo root; `functions/_middleware.js` is what 301s partners.joatkenya.com to
+  partners.joat-global.com.
+- Don't drag and drop `dist-portal` in the Cloudflare dashboard: that skips `functions/` and the old
+  address stops redirecting.
+- "There is a deploy configuration at .wrangler\deploy\config.json" error: delete the `.wrangler`
+  folder in the repo root (a leftover cache) and run the deploy again.
+- Keep **both** custom domains attached to `joat-partners`, and keep both `partners` CNAMEs (to
+  `joat-partners.pages.dev`) in cPanel. Removing the old one breaks links in emails already sent.
+
+Wherever a section below says "upload `dist-portal`", run these two commands.
 
 ## 1. Apply the database migrations
 
@@ -102,7 +125,8 @@ visit to `/admin`, each staff member scans a QR code with an authenticator app.
 
 ## 4. Cloudflare Pages project
 
-Cloudflare builds from GitHub, so **commit and push Phase 1 first** (VS Code terminal, repo root):
+(Historical: the project was first set up as below, but releases now go out with Wrangler; see
+[Deploying the portal](#deploying-the-portal).) Cloudflare builds from GitHub, so **commit and push Phase 1 first** (VS Code terminal, repo root):
 
 ```sh
 git add .env.example .gitignore .prettierignore eslint.config.js package.json tsconfig.json tsconfig.portal.json vite.portal.config.ts portal src/portal supabase/migrations/20261118100000_partner_portal_foundation.sql tests/partners-policies.test.mjs docs/partners/portal-deploy.md
