@@ -24,9 +24,9 @@ function Terms() {
       </Section>
       <Section title="2. Joining">
         <p>
-          Joining is free. No purchase is required to join or to remain an ambassador. Each program
-          may approve or decline an application, and may suspend a membership for breach of these
-          terms.
+          You must be 18 or over to join. Joining is free. No purchase is required to join or to
+          remain an ambassador. Each program may approve or decline an application, and may suspend
+          a membership for breach of these terms.
         </p>
       </Section>
       <Section title="3. Single-level compensation">
