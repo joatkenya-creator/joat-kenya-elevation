@@ -3,11 +3,16 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import amarePlanet from "@/assets/amare-planet.webp";
 import joatLogo from "@/assets/joat-logo.png";
 import { FALLBACK_SERVICES } from "@/data/services-catalog";
-import { AMARE_SITE_URL, JOAT_SITE_URL } from "../config";
+import { AMARE_SITE_URL, JOAT_SITE_URL, portalSeo } from "../config";
 import { Page, Section } from "../ui";
 
 export const Route = createFileRoute("/resources")({
-  head: () => ({ meta: [{ title: "Ambassador resources | JOAT Global Partners" }] }),
+  head: () =>
+    portalSeo(
+      "Ambassador Resources and Sharing Guide | JOAT Global Partners",
+      "How to get started as a JOAT Global ambassador: create referral links, share them with a clear disclosure, and track verified sales from your dashboard.",
+      "/resources",
+    ),
   component: Resources,
 });
 

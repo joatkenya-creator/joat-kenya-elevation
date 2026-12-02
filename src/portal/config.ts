@@ -1,3 +1,5 @@
+import { seo } from "@/lib/seo";
+
 // Portal configuration. URLs come from env so nothing production-specific is
 // baked in; defaults follow decision D1 (JOAT referrals land on joat-global.com
 // for now). See .env.example.
@@ -15,3 +17,9 @@ export const BRAND = {
   name: "JOAT Global",
   tagline: "Providing what your business needs to succeed.",
 };
+
+export const PORTAL_URL = "https://partners.joat-global.com";
+
+/** Title, description, canonical and social-preview tags for a public portal page. */
+export const portalSeo = (title: string, description: string, path: string) =>
+  seo({ title, description, path, site: PORTAL_URL });

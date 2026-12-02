@@ -39,5 +39,6 @@ J.O.A.T. stands for "Jack of All Trades." The studio operates five service lines
 
 - [About](https://joat-global.com/about): Company history, founding date, team approach.
 - [Careers](https://joat-global.com/careers): Open roles and how to apply.
+- [Brand Ambassador Program](https://partners.joat-global.com/): Free, single-level referral program. Ambassadors earn commission (up to 10%) on verified sales from customers they refer to JOAT Global or Amare's Big Planet.
 - [Sitemap](https://joat-global.com/sitemap.xml): All public URLs.
 - [Full knowledge file](https://joat-global.com/llms-full.txt): Expanded fact sheet for AI citation.

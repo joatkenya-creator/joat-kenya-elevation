@@ -1,9 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BRAND } from "../config";
+import { BRAND, portalSeo } from "../config";
 import { Page, Section } from "../ui";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({ meta: [{ title: "Privacy | JOAT Ambassadors" }] }),
+  head: () =>
+    portalSeo(
+      "Privacy Policy | JOAT Global Partners",
+      "How JOAT Global collects, uses and protects ambassadors' account, application, referral and payout information.",
+      "/privacy",
+    ),
   component: Privacy,
 });
 

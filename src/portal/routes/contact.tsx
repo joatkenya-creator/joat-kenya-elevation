@@ -1,9 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { JOAT_SITE_URL, SUPPORT_EMAIL } from "../config";
+import { JOAT_SITE_URL, SUPPORT_EMAIL, portalSeo } from "../config";
 import { Page } from "../ui";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: [{ title: "Contact | JOAT Global Partners" }] }),
+  head: () =>
+    portalSeo(
+      "Contact the Partner Team | JOAT Global Partners",
+      "Questions about the JOAT Global ambassador program, your application or a commission? Get in touch with the partner team.",
+      "/contact",
+    ),
   component: Contact,
 });
 

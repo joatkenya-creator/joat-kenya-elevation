@@ -10,9 +10,15 @@ import { FaqLuxterra } from "../landing/FaqLuxterra";
 import CTAMiles from "../landing/CTAMiles";
 import { SiteFooter } from "../landing/FooterMiles";
 import { TOP_FAQS } from "../faq-data";
+import { portalSeo } from "../config";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Brand Ambassador Program | JOAT Global Partners" }] }),
+  head: () =>
+    portalSeo(
+      "Brand Ambassador Program | JOAT Global Partners",
+      "Join the JOAT Global Brand Ambassador Program. Free to join, single-level, and you earn commission only on verified sales from customers you refer.",
+      "/",
+    ),
   component: Home,
 });
 

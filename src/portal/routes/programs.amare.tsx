@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, Percent, RotateCcw, ShoppingBag } from "lucide-react";
 import amarePlanet from "@/assets/amare-planet.webp";
-import { AMARE_SITE_URL } from "../config";
+import { AMARE_SITE_URL, portalSeo } from "../config";
 import { usePrograms } from "../account";
 import { TOP_FAQS } from "../faq-data";
 import { ApplicationStatus, PageHero } from "../ui";
@@ -13,7 +13,12 @@ import { CTABand } from "../landing/CTAMiles";
 import { Button, focusRing } from "../landing/kit";
 
 export const Route = createFileRoute("/programs/amare")({
-  head: () => ({ meta: [{ title: "Amare's Big Planet program | JOAT Global Partners" }] }),
+  head: () =>
+    portalSeo(
+      "Amare's Big Planet Ambassador Program | JOAT Global Partners",
+      "Recommend Amare's Big Planet to parents and families and earn commission, up to 10%, on eligible purchases from the Amare shop.",
+      "/programs/amare",
+    ),
   component: AmareProgram,
 });
 

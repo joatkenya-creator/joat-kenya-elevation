@@ -13,7 +13,7 @@
     "test:security": "node --test tests/*.test.mjs",
     "security:live": "node --env-file=.env scripts/security-check-live.mjs",
     "dev:portal": "vite --config vite.portal.config.ts",
-    "build:portal": "vite build --config vite.portal.config.ts",
+    "build:portal": "vite build --config vite.portal.config.ts && node scripts/prerender.mjs --portal",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.portal.json"
   },
   "dependencies": {

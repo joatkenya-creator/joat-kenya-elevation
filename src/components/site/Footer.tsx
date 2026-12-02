@@ -105,6 +105,7 @@ export function Footer() {
                 { l: "Kenya Market Entry Consulting", h: "/kenya-consultation" },
                 { l: "Work With Us", h: "/work-with-us" },
                 { l: "Careers", h: "/careers" },
+                { l: "Brand Ambassador Program", h: "https://partners.joat-global.com/" },
                 { l: "News & Articles", h: "/articles" },
                 { l: "Contact", h: "/contact" },
               ]}

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, Briefcase, Percent, Receipt } from "lucide-react";
 import joatLogo from "@/assets/joat-logo.png";
 import { FALLBACK_SERVICES } from "@/data/services-catalog";
-import { JOAT_SITE_URL } from "../config";
+import { JOAT_SITE_URL, portalSeo } from "../config";
 import { usePrograms } from "../account";
 import { TOP_FAQS } from "../faq-data";
 import { ApplicationStatus, PageHero } from "../ui";
@@ -15,7 +15,12 @@ import { CTABand } from "../landing/CTAMiles";
 import { Button, focusRing } from "../landing/kit";
 
 export const Route = createFileRoute("/programs/joat")({
-  head: () => ({ meta: [{ title: "JOAT Global program | JOAT Global Partners" }] }),
+  head: () =>
+    portalSeo(
+      "JOAT Global Referral Program: Earn Commission | JOAT Global Partners",
+      "Refer businesses to JOAT Global's virtual assistant, AI, software and marketing services, and earn commission, up to 10%, when they become paying clients.",
+      "/programs/joat",
+    ),
   component: JoatProgram,
 });
 

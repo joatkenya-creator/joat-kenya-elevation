@@ -8,10 +8,19 @@ type SeoConfig = {
   path?: string;
   image?: string;
   noindex?: boolean;
+  // Origin the page lives on; the partner portal passes its own.
+  site?: string;
 };
 
-export function seo({ title, description, path = "/", image = DEFAULT_IMAGE, noindex }: SeoConfig) {
-  const url = new URL(path, SITE_URL).toString();
+export function seo({
+  title,
+  description,
+  path = "/",
+  site = SITE_URL,
+  image = `${site}/joat-logo.png`,
+  noindex,
+}: SeoConfig) {
+  const url = new URL(path, site).toString();
 
   return {
     links: [{ rel: "canonical", href: url }],

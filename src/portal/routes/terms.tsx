@@ -1,9 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BRAND } from "../config";
+import { BRAND, portalSeo } from "../config";
 import { Page, Section } from "../ui";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: [{ title: "Program terms | JOAT Ambassadors" }] }),
+  head: () =>
+    portalSeo(
+      "Program Terms | JOAT Global Partners",
+      "The terms of the JOAT Global Brand Ambassador Program: eligibility, referral rules, commission, payouts and conduct.",
+      "/terms",
+    ),
   component: Terms,
 });
 

@@ -1,0 +1,6 @@
+# partners.joat-global.com. Account pages (dashboard, admin, login) carry a
+# noindex tag instead of a Disallow, so Google can crawl them and see it.
+User-agent: *
+Allow: /
+
+Sitemap: https://partners.joat-global.com/sitemap.xml

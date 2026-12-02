@@ -17,33 +17,53 @@
 import { createServer } from "vite";
 import { renderToStaticMarkup } from "react-dom/server";
 import React from "react";
-import { readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 
-const DIST = resolve("dist");
+// --portal: the same per-route head swap for the partner portal (dist-portal),
+// without the Hero step. Dots in a route file name are path segments
+// (programs.joat.tsx -> /programs/joat -> programs/joat.html, which Cloudflare
+// Pages serves for /programs/joat).
+const PORTAL = process.argv.includes("--portal");
+const DIST = resolve(PORTAL ? "dist-portal" : "dist");
 const INDEX = resolve(DIST, "index.html");
 
 // Non-home routes to prerender. Names map 1:1 to src/routes/<name>.tsx and the
 // public URL /<name>.
-const ROUTES = [
-  "about",
-  "services",
-  "products",
-  "courses",
-  "articles",
-  "careers",
+const PORTAL_ROUTES = [
+  "programs.joat",
+  "programs.amare",
+  "faq",
   "contact",
-  "work-with-us",
-  "real-estate-virtual-assistant",
-  "kenya-consultation",
+  "resources",
+  "apply",
   "privacy",
   "terms",
 ];
+const ROUTES = PORTAL
+  ? PORTAL_ROUTES
+  : [
+      "about",
+      "services",
+      "products",
+      "courses",
+      "articles",
+      "careers",
+      "contact",
+      "work-with-us",
+      "real-estate-virtual-assistant",
+      "kenya-consultation",
+      "privacy",
+      "terms",
+    ];
 
 const escAttr = (s) =>
-  String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const escText = (s) =>
-  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+const escText = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // Pull the SEO fields out of a route's head() return value (shape from seo()).
 function extractSeo(head) {
@@ -74,17 +94,42 @@ function applySeo(shell, s) {
   const metaProp = (prop) => new RegExp(`<meta\\s+property="${prop}"\\s+content="[^"]*"\\s*/?>`);
 
   rep(/<title>[\s\S]*?<\/title>/, s.title, (v) => `<title>${escText(v)}</title>`);
-  rep(metaName("description"), s.description, (v) => `<meta name="description" content="${escAttr(v)}" />`);
-  rep(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, s.canonical, (v) => `<link rel="canonical" href="${escAttr(v)}" />`);
-  rep(metaProp("og:title"), s.ogTitle, (v) => `<meta property="og:title" content="${escAttr(v)}" />`);
-  rep(metaProp("og:description"), s.ogDescription, (v) => `<meta property="og:description" content="${escAttr(v)}" />`);
+  rep(
+    metaName("description"),
+    s.description,
+    (v) => `<meta name="description" content="${escAttr(v)}" />`,
+  );
+  rep(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
+    s.canonical,
+    (v) => `<link rel="canonical" href="${escAttr(v)}" />`,
+  );
+  rep(
+    metaProp("og:title"),
+    s.ogTitle,
+    (v) => `<meta property="og:title" content="${escAttr(v)}" />`,
+  );
+  rep(
+    metaProp("og:description"),
+    s.ogDescription,
+    (v) => `<meta property="og:description" content="${escAttr(v)}" />`,
+  );
   rep(metaProp("og:url"), s.ogUrl, (v) => `<meta property="og:url" content="${escAttr(v)}" />`);
-  rep(metaName("twitter:title"), s.twTitle, (v) => `<meta name="twitter:title" content="${escAttr(v)}" />`);
-  rep(metaName("twitter:description"), s.twDescription, (v) => `<meta name="twitter:description" content="${escAttr(v)}" />`);
+  rep(
+    metaName("twitter:title"),
+    s.twTitle,
+    (v) => `<meta name="twitter:title" content="${escAttr(v)}" />`,
+  );
+  rep(
+    metaName("twitter:description"),
+    s.twDescription,
+    (v) => `<meta name="twitter:description" content="${escAttr(v)}" />`,
+  );
   return html;
 }
 
 const vite = await createServer({
+  configFile: PORTAL ? resolve("vite.portal.config.ts") : undefined,
   server: { middlewareMode: true, hmr: false, watch: null },
   appType: "custom",
   logLevel: "warn",
@@ -100,20 +145,27 @@ try {
   let count = 0;
   for (const route of ROUTES) {
     try {
-      const mod = await vite.ssrLoadModule(`/src/routes/${route}.tsx`);
+      const mod = await vite.ssrLoadModule(`/src/${PORTAL ? "portal/" : ""}routes/${route}.tsx`);
       const headFn = mod?.Route?.options?.head ?? mod?.Route?.head;
       const seo = extractSeo(typeof headFn === "function" ? headFn() : undefined);
       if (!seo.canonical && !seo.title) {
         console.warn(`  ⚠ ${route}: no head() SEO data found — skipped`);
         continue;
       }
-      writeFileSync(resolve(DIST, `${route}.html`), applySeo(shell, seo), "utf8");
+      const out = resolve(DIST, `${route.replaceAll(".", "/")}.html`);
+      mkdirSync(dirname(out), { recursive: true });
+      writeFileSync(out, applySeo(shell, seo), "utf8");
       count++;
     } catch (err) {
       console.warn(`  ⚠ ${route}: ${err.message} — skipped`);
     }
   }
   console.log(`✓ Prerendered ${count}/${ROUTES.length} per-route HTML files`);
+
+  if (PORTAL) {
+    await vite.close();
+    process.exit(0);
+  }
 
   // 2. Hero into the homepage.
   const { Hero } = await vite.ssrLoadModule("/src/components/site/Hero.tsx");

@@ -49,9 +49,15 @@ function Stepper() {
 const card =
   "mx-auto w-full max-w-2xl rounded-[20px] border border-joat-border bg-joat-surface p-6 sm:p-9";
 const legend = "font-gilda text-[24px] font-normal text-joat-cream";
+import { portalSeo } from "../config";
 
 export const Route = createFileRoute("/apply")({
-  head: () => ({ meta: [{ title: "Apply | JOAT Global Partners" }] }),
+  head: () =>
+    portalSeo(
+      "Apply to Become a Brand Ambassador | JOAT Global Partners",
+      "Apply to the JOAT Global Brand Ambassador Program. Free to join, no purchase required. You earn only on verified sales to customers you refer.",
+      "/apply",
+    ),
   component: Apply,
 });
 

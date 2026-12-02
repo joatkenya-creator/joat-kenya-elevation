@@ -132,6 +132,7 @@ About:          https://joat-global.com/about
 Services:       https://joat-global.com/services
 Products:       https://joat-global.com/products
 Careers:        https://joat-global.com/careers
+Ambassadors:    https://partners.joat-global.com/
 News & blog:    https://joat-global.com/news
 Contact:        https://joat-global.com/contact
 Work with us:   https://joat-global.com/work-with-us

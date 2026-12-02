@@ -3,9 +3,15 @@ import { FAQS } from "../faq-data";
 import { FaqLuxterra } from "../landing/FaqLuxterra";
 import { CTABand } from "../landing/CTAMiles";
 import { PageHero } from "../ui";
+import { portalSeo } from "../config";
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({ meta: [{ title: "FAQ | JOAT Global Partners" }] }),
+  head: () =>
+    portalSeo(
+      "Ambassador Program FAQ | JOAT Global Partners",
+      "Answers on joining the JOAT Global Brand Ambassador Program, sharing referral links, how commission is earned and verified, and how payouts work.",
+      "/faq",
+    ),
   component: Faq,
 });
 
