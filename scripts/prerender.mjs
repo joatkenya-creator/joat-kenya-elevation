@@ -51,6 +51,7 @@ const ROUTES = PORTAL
       "careers",
       "contact",
       "work-with-us",
+      "affiliate",
       "real-estate-virtual-assistant",
       "kenya-consultation",
       "privacy",
