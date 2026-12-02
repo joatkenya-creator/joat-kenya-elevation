@@ -64,7 +64,7 @@ const usd = (n: number) =>
 const faqs = [
   {
     q: "Who can become a JOAT Global partner?",
-    a: "Anyone 18 or over who works with businesses that could use our virtual assistants, AI and automation, marketing, software or media services: consultants, agencies, advisers and community leaders. Every application is reviewed by our team.",
+    a: "Anyone who works with businesses that could use our virtual assistants, AI and automation, marketing, software or media services: consultants, agencies, advisers and community leaders. Every application is reviewed by our team.",
   },
   {
     q: "What exactly earns commission?",
@@ -166,8 +166,8 @@ function SectionHead({
 /** Mock-up frame; the contents are illustration only, hidden from screen readers. */
 function Mock({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="relative rounded-xl border border-border bg-background p-4">
-      <span className="absolute right-3 top-3 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+    <div className="rounded-xl border border-border bg-background p-4">
+      <span className="mb-3 ml-auto block w-fit rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
         {label}
       </span>
       <div aria-hidden="true">{children}</div>
@@ -251,7 +251,7 @@ function Hero() {
         </div>
 
         {/* Floating visual: example link chip and example commission toast. */}
-        <div className="relative mx-auto w-full max-w-md" aria-hidden="true">
+        <div className="relative mx-auto w-full max-w-md pb-24" aria-hidden="true">
           <div className="rounded-3xl border border-border bg-card p-6 shadow-(--shadow-card)">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               Example · your referral link
@@ -269,7 +269,7 @@ function Hero() {
               ))}
             </div>
           </div>
-          <div className="dark absolute -bottom-8 -left-2 sm:-left-8 w-64 rounded-2xl bg-(--joat-navy-deep) p-4 text-foreground shadow-(--shadow-glow)">
+          <div className="dark absolute bottom-0 -left-2 sm:-left-8 w-64 rounded-2xl bg-(--joat-navy-deep) p-4 text-foreground shadow-(--shadow-glow)">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               Example
             </p>
@@ -391,7 +391,7 @@ function Calculator() {
                 <dd className="mt-1 text-2xl font-bold">{perYear}</dd>
               </div>
             </dl>
-            <p className="mt-6 text-sm text-muted-foreground">
+            <p className="mt-6 mb-6 text-sm text-muted-foreground">
               At the {PROGRAMME.ratePct}% starting rate, on first invoices only. An illustration,
               not a promise: we make no guarantee of income.
             </p>
@@ -421,7 +421,7 @@ function Why() {
             </div>
             <div className="flex justify-between border-t border-border pt-2">
               <span className="font-semibold">You earn</span>
-              <span className="font-bold text-(--joat-red)">
+              <span className="font-bold text-foreground">
                 {usd(2000 * (PROGRAMME.ratePct / 100))}
               </span>
             </div>
@@ -478,7 +478,7 @@ function Why() {
       text: "One partner for virtual assistants, AI and automation, marketing, software and media, so most businesses need at least one of them.",
       mock: (
         <Mock label="Our services">
-          <div className="flex flex-wrap gap-1.5 pt-4">
+          <div className="flex flex-wrap gap-1.5">
             {FALLBACK_SERVICES.slice(0, 5).map((s) => (
               <span
                 key={s.title}
@@ -497,7 +497,7 @@ function Why() {
       text: "Watch clicks, referred clients, commission on hold and payouts as they happen.",
       mock: (
         <Mock label="Sample data">
-          <div className="flex items-end gap-1.5 h-16 pt-4">
+          <div className="flex items-end gap-1.5 h-16">
             {[30, 45, 25, 60, 50, 75, 65].map((h, i) => (
               <div
                 key={i}
@@ -541,7 +541,7 @@ function HowItWorks() {
       text: "Create a free account and tell us about the businesses you work with. Our team reviews every application.",
       mock: (
         <Mock label="Example">
-          <div className="flex items-center gap-2 rounded-lg border border-(--joat-red) bg-card p-2.5 text-sm mt-4">
+          <div className="flex items-center gap-2 rounded-lg border border-(--joat-red) bg-card p-2.5 text-sm">
             <span className="flex h-4 w-4 items-center justify-center rounded bg-(--joat-red)">
               <Check className="w-3 h-3 text-white" />
             </span>
@@ -555,7 +555,7 @@ function HowItWorks() {
       text: "Once approved, share your personal link or code with the businesses you know, with a clear disclosure.",
       mock: (
         <Mock label="Example">
-          <div className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-border bg-card px-2.5 py-2 font-mono text-xs">
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-card px-2.5 py-2 font-mono text-xs">
             <span className="truncate">?ref=YOURCODE</span>
             <Copy className="w-3.5 h-3.5 shrink-0" />
           </div>
@@ -567,7 +567,7 @@ function HowItWorks() {
       text: `After the client pays and a ${PROGRAMME.holdDays}-day hold, we approve your commission and pay out ${PROGRAMME.payoutSchedule.toLowerCase()} by ${PROGRAMME.payoutMethods}.`,
       mock: (
         <Mock label="Example">
-          <div className="mt-4 flex items-center justify-between text-sm">
+          <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">Payout · M-Pesa</span>
             <span className="font-bold">{usd(160)}</span>
           </div>
