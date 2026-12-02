@@ -20,6 +20,7 @@ const companyLinks = [
   { label: "Courses", to: "/courses" as const },
   { label: "Careers", to: "/careers" as const },
   { label: "Articles", to: "/articles" as const },
+  { label: "Partner Program", to: "/affiliate" as const },
 ];
 
 // All three route to the same paid-consultation booking flow on /contact —

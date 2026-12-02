@@ -51,6 +51,7 @@ const ROUTES = PORTAL
       "careers",
       "contact",
       "work-with-us",
+      "affiliate",
       "real-estate-virtual-assistant",
       "kenya-consultation",
       "privacy",
@@ -79,6 +80,8 @@ function extractSeo(head) {
     ogUrl: m((x) => x.property === "og:url")?.content,
     twTitle: m((x) => x.name === "twitter:title")?.content,
     twDescription: m((x) => x.name === "twitter:description")?.content,
+    ogImage: m((x) => x.property === "og:image")?.content,
+    twImage: m((x) => x.name === "twitter:image")?.content,
   };
 }
 
@@ -124,6 +127,16 @@ function applySeo(shell, s) {
     metaName("twitter:description"),
     s.twDescription,
     (v) => `<meta name="twitter:description" content="${escAttr(v)}" />`,
+  );
+  rep(
+    metaProp("og:image"),
+    s.ogImage,
+    (v) => `<meta property="og:image" content="${escAttr(v)}" />`,
+  );
+  rep(
+    metaName("twitter:image"),
+    s.twImage,
+    (v) => `<meta name="twitter:image" content="${escAttr(v)}" />`,
   );
   return html;
 }

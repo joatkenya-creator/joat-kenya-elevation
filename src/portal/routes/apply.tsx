@@ -61,8 +61,33 @@ export const Route = createFileRoute("/apply")({
   component: Apply,
 });
 
+// A link such as /apply?program=joat preselects that programme. Kept in
+// localStorage so it survives the email-confirm or Google sign-in round trip.
+const PRESELECT_KEY = "partners:apply-program";
+const storage = {
+  get: () => {
+    try {
+      return localStorage.getItem(PRESELECT_KEY);
+    } catch {
+      return null;
+    }
+  },
+  set: (v: string | null) => {
+    try {
+      if (v) localStorage.setItem(PRESELECT_KEY, v);
+      else localStorage.removeItem(PRESELECT_KEY);
+    } catch {
+      /* storage blocked: the visitor just ticks the programme themselves */
+    }
+  },
+};
+
 function Apply() {
   const { session, loading } = useSession();
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get("program");
+    if (p) storage.set(p);
+  }, []);
   if (loading) return <Loading />;
   return (
     <>
@@ -221,6 +246,16 @@ function ApplicationForm({
     setCountry((v) => v || profile.country);
   }, [profile]);
 
+  // Tick the preselected programme once, if it's open and not already joined.
+  useEffect(() => {
+    const id = storage.get();
+    if (!id || !programs.data || !account.data) return;
+    const p = programs.data.find((x) => x.id === id);
+    const st = account.data.memberships.find((m) => m.program_id === id)?.status;
+    if (p?.accepting_applications && !ACTIVE_STATUSES.includes(st!))
+      setChosen((c) => (c.length ? c : [id]));
+  }, [programs.data, account.data]);
+
   if (programs.isLoading || account.isLoading) return <Loading label="Loading the application" />;
   if (programs.error || account.error)
     return <ErrorNote>We couldn't load the application form. Refresh to try again.</ErrorNote>;
@@ -282,6 +317,7 @@ function ApplicationForm({
       programmes: programs.data!.filter((p) => chosen.includes(p.id)).map((p) => p.name),
       adminUrl: `${window.location.origin}/admin`,
     });
+    storage.set(null);
     await queryClient.invalidateQueries({ queryKey: ["account"] });
     void navigate({ to: "/dashboard" });
   };

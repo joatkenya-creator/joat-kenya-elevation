@@ -27,6 +27,9 @@ Options -Indexes
   # before the file-exists check below, since index.html exists as a file.
   RewriteRule ^index\.html$ / [R=301,L]
 
+  # /partners is an alias for the partner programme page.
+  RewriteRule ^partners/?$ /affiliate [R=301,L]
+
   # Skip rewrite for existing files and directories
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
