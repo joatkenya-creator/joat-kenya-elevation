@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BRAND, portalSeo } from "../config";
-import { LADDER_TEXT } from "../hub-content";
+import { FIRST_YEAR_RULE, LADDER_TEXT } from "../hub-content";
 import { Page, Section } from "../ui";
 
 export const Route = createFileRoute("/terms")({
@@ -52,14 +52,14 @@ function Terms() {
           that record does not change if rates change later. Commission is reduced or reversed for
           refunds, cancellations and chargebacks. Payouts are reviewed and approved by our team.
           Rates: every ambassador starts at 8%. Amare's Big Planet has four rates: {LADDER_TEXT}. We
-          move ambassadors between them based on their performance. JOAT Global ambassadors who grow
-          their referred sales may be moved to 10% within their first 6 months. We confirm any
-          change in writing, and it applies to sales made after the change. The rate applies to:
-          Amare's Big Planet, eligible net product revenue (after discounts, excluding shipping and
-          tax); JOAT Global, the amount paid on a referred client's first invoice. Commission is
-          calculated and paid in US dollars after a 30-day hold from the verified payment. Payouts
-          are made monthly by M-Pesa or bank transfer; payouts in another currency are converted at
-          the exchange rate on the day of payment.
+          move ambassadors between them based on their performance. {FIRST_YEAR_RULE} JOAT Global
+          ambassadors who grow their referred sales may be moved to 10% within their first 6 months.
+          We confirm any change in writing, and it applies to sales made after the change. The rate
+          applies to: Amare's Big Planet, eligible net product revenue (after discounts, excluding
+          shipping and tax); JOAT Global, the amount paid on a referred client's first invoice.
+          Commission is calculated and paid in US dollars after a 30-day hold from the verified
+          payment. Payouts are made monthly by M-Pesa or bank transfer; payouts in another currency
+          are converted at the exchange rate on the day of payment.
         </p>
       </Section>
       <Section title="6. No guarantee of earnings">

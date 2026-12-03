@@ -30,7 +30,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How much commission do I earn?",
-    a: "Everyone starts at 8%. Amare's Big Planet has a four-step ladder: 8% Launch, 10% Orbit, 15% Galaxy and 20% Supernova, and we move ambassadors up based on their performance. JOAT Global ambassadors who grow their sales can move up to 10% within their first 6 months. Commission is paid in US dollars. Amare's Big Planet: your rate on eligible net product revenue on each referred order (after discounts, excluding shipping and tax). JOAT Global: your rate on the amount the referred client pays on their first invoice.",
+    a: "Everyone starts at 8%. Amare's Big Planet has a four-step ladder: 8% Launch, 10% Orbit, 15% Galaxy and 20% Supernova, and we move ambassadors up based on their performance. If you reach 20% Supernova within your first year, you keep 20% for as long as you post at least twice a month and share a Family Connection video each quarter. JOAT Global ambassadors who grow their sales can move up to 10% within their first 6 months. Commission is paid in US dollars. Amare's Big Planet: your rate on eligible net product revenue on each referred order (after discounts, excluding shipping and tax). JOAT Global: your rate on the amount the referred client pays on their first invoice.",
   },
   {
     q: "When is commission paid?",

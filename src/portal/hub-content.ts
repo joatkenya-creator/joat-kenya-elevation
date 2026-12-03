@@ -101,6 +101,11 @@ export const LADDER_TEXT = TIERS.map((t) => `${t.rate}% ${t.name}`)
   .replace(/, (?=[^,]*$)/, " and ");
 export const TOP_RATE = TIERS[TIERS.length - 1].rate;
 
+/** Special case: Supernova reached in the first year is kept for life while
+ *  the ambassador stays active. Shown in the terms and FAQ; the hub says it in
+ *  its own words. Staff see a reminder before moving such an ambassador down. */
+export const FIRST_YEAR_RULE = `If you reach ${TOP_RATE}% ${TIERS[TIERS.length - 1].name} within your first year, you keep ${TOP_RATE}% for as long as you post at least twice a month and share a Family Connection video each quarter.`;
+
 /** "[your link]" is replaced with the ambassador's referral link when known. */
 export const LINK_PLACEHOLDER = "[your link]";
 

@@ -10,6 +10,7 @@ import {
   type MembershipStatus,
 } from "../account";
 import { downloadCsv } from "../csv";
+import { TOP_RATE } from "../hub-content";
 import { Ban, X } from "lucide-react";
 import { ErrorNote, Loading, StatusBadge, dangerButtonClass, inputClass } from "../ui";
 import {
@@ -233,6 +234,13 @@ function RateControl({ member }: { member: MemberRow }) {
           {member.program_id === "joat" &&
             current === 8 &&
             ` 6-month review: ${formatDate(review.toISOString())}.`}
+          {member.program_id === "amare" && current === TOP_RATE && (
+            <span className="basis-full">
+              Joined {formatDate(member.created_at)}. If they reached {TOP_RATE}% within their first
+              year, they keep it while they post at least twice a month and share a Family
+              Connection video each quarter. Check both before moving them down.
+            </span>
+          )}
           {options.map((pct) => (
             <button
               key={pct}

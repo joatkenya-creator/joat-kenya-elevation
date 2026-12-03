@@ -54,4 +54,16 @@ const allowed = [...sql.matchAll(/in \(([\d., ]+)\)/g)]
   .flatMap((m) => m[1].split(","))
   .map((r) => Math.round(Number(r) * 100))
   .sort((a, b) => a - b);
-assert.deepEqual(allowed, TIERS.map((t) => t.rate).sort((a, b) => a - b));
+assert.deepEqual(
+  allowed,
+  TIERS.map((t) => t.rate).sort((a, b) => a - b),
+);
+
+// The first-year Supernova rule reads the same in the terms source and the FAQ.
+const { FIRST_YEAR_RULE } = await import("../src/portal/hub-content.ts");
+const faq = readFileSync(new URL("../src/portal/faq-data.ts", import.meta.url), "utf8");
+assert.ok(faq.includes(FIRST_YEAR_RULE), "FAQ must state the first-year 20% rule");
+assert.match(
+  readFileSync(new URL("../src/portal/routes/terms.tsx", import.meta.url), "utf8"),
+  /\{FIRST_YEAR_RULE\}/,
+);
