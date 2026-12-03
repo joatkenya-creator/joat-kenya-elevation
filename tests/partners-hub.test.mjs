@@ -7,6 +7,7 @@ import {
   ALL_LINKS,
   CAPTIONS,
   INTRO_VIDEO,
+  TIERS,
   fillLink,
   isAwaiting,
   videoSource,
@@ -43,3 +44,14 @@ const page = readFileSync(
 ).replace(/\s+/g, " ");
 assert.ok(page.includes("produced by ABP Pictures and JOAT Global."));
 assert.ok(!page.includes("JOAT Kenya"));
+
+// The ladder shown in the portal must match what the database lets staff set.
+const sql = readFileSync(
+  new URL("../supabase/migrations/20261204100000_partner_amare_tiers.sql", import.meta.url),
+  "utf8",
+);
+const allowed = [...sql.matchAll(/in \(([\d., ]+)\)/g)]
+  .flatMap((m) => m[1].split(","))
+  .map((r) => Math.round(Number(r) * 100))
+  .sort((a, b) => a - b);
+assert.deepEqual(allowed, TIERS.map((t) => t.rate).sort((a, b) => a - b));

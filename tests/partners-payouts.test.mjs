@@ -223,5 +223,17 @@ expect("needs two-factor sign-in", await exportAs({ sub: SUPER }), /not_authoris
 expect("finance can't export", await exportAs(staff(FIN)), /not_authorised/);
 expect("export is logged", (await q("select count(*)::int n from public.partner_audit_log where action = 'ambassadors.exported'"))[0].n, 1);
 
+console.log("— Amare commission ladder (20261204100000)");
+await db.exec(readFileSync("supabase/migrations/20261204100000_partner_amare_tiers.sql", "utf8"));
+expect("Amare: 15% Galaxy", await setRate(staff(MGR_A), 0.15), "ok");
+expect("Amare: 20% Supernova", await setRate(staff(MGR_A), 0.2), "ok");
+expect("Amare: no rate off the ladder", await setRate(staff(MGR_A), 0.12), /invalid_rate/);
+const setJoat = (rate) => run(`select public.set_commission_rate('${AMB_J}', 'joat', ${rate}, 'grew')`, staff(MGR_J));
+expect("JOAT: still no 15%", await setJoat(0.15), /invalid_rate/);
+expect("JOAT: 10% still allowed", await setJoat(0.1), "ok");
+await q(`insert into public.shopify_orders (order_id, order_name, currency, paid_at, eligible_revenue, profile_id) values ('9', '#9', 'USD', now() - interval '40 days', 100.00, '${AMB_B}')`);
+expect("new sale frozen at 20%", await rateOf("#9"), "20.00 0.2000");
+expect("earlier 10% sale unchanged", await rateOf("#8"), "10.00 0.1000");
+
 console.log(fails ? `\n${fails} FAILED` : "\nall passed");
 process.exit(fails ? 1 : 0);
