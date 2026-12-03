@@ -3,6 +3,7 @@ import { BadgeCheck, Percent, RotateCcw, ShoppingBag } from "lucide-react";
 import amarePlanet from "@/assets/amare-planet.webp";
 import { AMARE_SITE_URL, portalSeo } from "../config";
 import { usePrograms } from "../account";
+import { LADDER_TEXT, TOP_RATE } from "../hub-content";
 import { TOP_FAQS } from "../faq-data";
 import { ApplicationStatus, PageHero } from "../ui";
 import AboutMiles from "../landing/AboutMiles";
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/programs/amare")({
   head: () =>
     portalSeo(
       "Amare's Big Planet Ambassador Program | JOAT Global Partners",
-      "Recommend Amare's Big Planet to parents and families and earn commission, up to 10%, on eligible purchases from the Amare shop.",
+      "Recommend Amare's Big Planet to parents and families and earn commission, up to 20%, on eligible purchases from the Amare shop.",
       "/programs/amare",
     ),
   component: AmareProgram,
@@ -147,8 +148,8 @@ function AmareProgram() {
             {
               icon: Percent,
               label: "Rate",
-              title: "8%, rising to 10%",
-              text: "Move up to 10% within your first 6 months",
+              title: `8%, rising to ${TOP_RATE}%`,
+              text: `${LADDER_TEXT}, based on your performance`,
               tag: "01",
             },
             {
@@ -169,7 +170,7 @@ function AmareProgram() {
               icon: ShoppingBag,
               label: "Amare shop",
               title: "$59.29 order",
-              text: "Earns $4.74 at 8% or $5.93 at 10%",
+              text: "Earns $4.74 at 8% or $11.86 at 20%",
               tag: "Example",
             },
           ],

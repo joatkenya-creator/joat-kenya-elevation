@@ -85,15 +85,21 @@ export const CONTACTS: HubContact[] = [
   },
 ];
 
-/** Commission on shop sales, from the ambassador packet. NOTE: the portal's
- *  commission logic currently allows only 8% and 10% (set_commission_rate);
- *  15% and 20% need the terms and that database rule updated to match. */
+/** Amare's Big Planet commission on shop sales, from the ambassador packet.
+ *  Used across the portal (terms, FAQ, programme page, admin). Must match
+ *  set_commission_rate (migration 20261204100000); tests/partners-hub.test.mjs checks. */
 export const TIERS = [
   { rate: 8, name: "Launch", color: "#3b6df0" },
   { rate: 10, name: "Orbit", color: "#2b8be8" },
   { rate: 15, name: "Galaxy", color: "#7a4fe0" },
   { rate: 20, name: "Supernova", color: "#ff8a00" },
 ];
+
+/** "8% Launch, 10% Orbit, 15% Galaxy and 20% Supernova" */
+export const LADDER_TEXT = TIERS.map((t) => `${t.rate}% ${t.name}`)
+  .join(", ")
+  .replace(/, (?=[^,]*$)/, " and ");
+export const TOP_RATE = TIERS[TIERS.length - 1].rate;
 
 /** "[your link]" is replaced with the ambassador's referral link when known. */
 export const LINK_PLACEHOLDER = "[your link]";

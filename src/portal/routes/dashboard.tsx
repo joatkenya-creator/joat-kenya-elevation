@@ -7,12 +7,14 @@ import {
   ACTIVE_STATUSES,
   friendlyError,
   isAmareMember,
+  rateLabel,
   useAccount,
   usePrograms,
   type MembershipStatus,
 } from "../account";
 import { ErrorNote, Loading, Page, StatusBadge, buttonClass, dangerButtonClass } from "../ui";
 import { ProgrammeLinks } from "../Links";
+import { TOP_RATE } from "../hub-content";
 import { MyConversions } from "../Conversions";
 import { AmbassadorOverview } from "../AmbassadorOverview";
 import { PayoutSettings } from "../PayoutSettings";
@@ -127,10 +129,12 @@ function Dashboard() {
                         </p>
                         {m.status === "approved" && (
                           <p className="mt-1 text-sm">
-                            Your rate:{" "}
-                            <strong>{Math.round(Number(m.commission_rate) * 100)}%</strong>
-                            {Number(m.commission_rate) < 0.1 &&
-                              " · grow your sales to move up to 10% within your first 6 months"}
+                            Your rate: <strong>{rateLabel(m.program_id, m.commission_rate)}</strong>
+                            {m.program_id === "amare"
+                              ? Number(m.commission_rate) < TOP_RATE / 100 &&
+                                ` · move up the ladder to ${TOP_RATE}% based on your performance`
+                              : Number(m.commission_rate) < 0.1 &&
+                                " · grow your sales to move up to 10% within your first 6 months"}
                           </p>
                         )}
                       </div>
