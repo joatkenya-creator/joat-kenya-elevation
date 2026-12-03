@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useSession } from "@/lib/auth";
-import { useAccount } from "./account";
+import { isAmareMember, useAccount } from "./account";
 import { secureSignOut } from "./IdleTimeout";
 
 /** The portal's main nav items, auth-aware. Used by the site header and the landing page navbar. */
@@ -18,6 +18,7 @@ export function NavLinks({
   const { session } = useSession();
   const { data: account } = useAccount(session?.user.id);
   const isStaff = (account?.staff.length ?? 0) > 0;
+  const isAmare = isAmareMember(account);
   const p = { className: linkClass, activeProps: { className: activeClass }, onClick: onNavigate };
 
   return (
@@ -39,6 +40,11 @@ export function NavLinks({
           <Link to="/dashboard" {...p}>
             Dashboard
           </Link>
+          {isAmare && (
+            <Link to="/dashboard/hub" {...p}>
+              ABP Hub
+            </Link>
+          )}
           {isStaff && (
             <Link to="/admin" {...p}>
               Admin

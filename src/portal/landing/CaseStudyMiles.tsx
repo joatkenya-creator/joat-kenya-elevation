@@ -52,7 +52,7 @@ const LANDING: CaseContent = {
     {
       icon: Percent,
       label: "Commission",
-      title: "8% to start, up to 10%",
+      title: "8% to start, rising as you grow",
       text: "In US dollars; refunds reduce or reverse it",
       tag: "03",
     },
@@ -74,7 +74,7 @@ const LANDING: CaseContent = {
       icon: ShoppingBag,
       label: "Amare's Big Planet",
       title: "$59.29 order",
-      text: "Earns $4.74 at 8% or $5.93 at 10%",
+      text: "Earns $4.74 at 8% or $11.86 at 20%",
       tag: "Example",
     },
   ],

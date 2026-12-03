@@ -65,7 +65,7 @@ function useMyClicks(userId: string) {
   });
 }
 
-function referralUrl(program: Program, publicCode: string, link?: LinkRow) {
+export function referralUrl(program: Program, publicCode: string, link?: LinkRow) {
   const base =
     link?.destination_host === "shop" && program.shop_url ? program.shop_url : program.site_url!;
   const url = new URL(link ? link.destination_path : "/", base);

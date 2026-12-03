@@ -38,8 +38,8 @@ export function MyConversions({
       <p className="mt-1 text-sm text-muted-foreground">
         Sales count once the customer's payment is verified. Amare amounts exclude shipping, tax and
         discounts; refunds and chargebacks reduce or reverse them. Commission is your rate (8% to
-        start, up to 10% as you grow; JOAT: on the client's first invoice), in US dollars, and can
-        be approved for payout after a 30-day hold.
+        start; Amare up to 20%, JOAT up to 10% and on the client's first invoice), in US dollars,
+        and can be approved for payout after a 30-day hold.
       </p>
       {rows.length === 0 ? (
         <p className="mt-3 rounded-lg border border-border bg-card p-5 text-muted-foreground">

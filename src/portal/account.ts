@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
+import { TIERS } from "./hub-content";
 
 // Every read here goes through Row Level Security: the browser only ever
 // receives rows the signed-in user is allowed to see. Roles shown in the UI are
@@ -107,6 +108,25 @@ export const canSee = (staff: Account["staff"], programId: string) =>
 export const isSuperAdmin = (staff: Account["staff"]) =>
   staff.some((s) => s.role === "super_admin");
 
+/** Rates (percent) staff can set, per programme. Must match set_commission_rate. */
+export const PROGRAM_RATES: Record<string, number[]> = {
+  amare: TIERS.map((t) => t.rate),
+  joat: [8, 10],
+};
+
+/** "15% Galaxy" on the Amare ladder, plain "10%" otherwise. */
+export function rateLabel(programId: string, rate: number | string) {
+  const pct = Math.round(Number(rate) * 100);
+  const tier = programId === "amare" ? TIERS.find((t) => t.rate === pct) : undefined;
+  return tier ? `${pct}% ${tier.name}` : `${pct}%`;
+}
+
+/** Approved or suspended in the Amare programme: can open the ABP Ambassador Hub. */
+export const isAmareMember = (account: Account | undefined) =>
+  !!account?.memberships.some(
+    (m) => m.program_id === "amare" && (m.status === "approved" || m.status === "suspended"),
+  );
+
 /** Memberships in these states block a new application to the same programme. */
 export const ACTIVE_STATUSES: MembershipStatus[] = ["pending", "approved", "suspended"];
 
@@ -142,7 +162,8 @@ const ERRORS: Record<string, string> = {
   invoice_not_found: "That invoice no longer exists. Refresh and try again.",
   future_date: "The payment date can't be in the future.",
   overpayment: "That would take payments above the invoice amount.",
-  invalid_rate: "The rate can only be 8% or 10%.",
+  invalid_rate:
+    "That rate isn't available: Amare's Big Planet uses 8%, 10%, 15% or 20%, and JOAT Global 8% or 10%.",
   nothing_to_pay:
     "There's nothing to pay in that currency yet: commissions are still on hold, or ambassadors haven't added payout details.",
   cannot_approve_own_payout: "You're paid in this batch, so another finance user must approve it.",

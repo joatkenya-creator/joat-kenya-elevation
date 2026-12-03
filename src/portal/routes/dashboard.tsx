@@ -6,12 +6,15 @@ import { supabase } from "@/lib/supabase";
 import {
   ACTIVE_STATUSES,
   friendlyError,
+  isAmareMember,
+  rateLabel,
   useAccount,
   usePrograms,
   type MembershipStatus,
 } from "../account";
 import { ErrorNote, Loading, Page, StatusBadge, buttonClass, dangerButtonClass } from "../ui";
 import { ProgrammeLinks } from "../Links";
+import { TOP_RATE } from "../hub-content";
 import { MyConversions } from "../Conversions";
 import { AmbassadorOverview } from "../AmbassadorOverview";
 import { PayoutSettings } from "../PayoutSettings";
@@ -20,6 +23,7 @@ import {
   LayoutDashboard,
   Link2,
   LogOut,
+  Rocket,
   Receipt,
   Settings,
   ShieldCheck,
@@ -72,6 +76,7 @@ function Dashboard() {
         name={profile.full_name}
         email={session.user.email ?? ""}
         isStaff={staff.length > 0}
+        showHub={isAmareMember(account.data)}
       >
         {(section) => (
           <>
@@ -124,10 +129,12 @@ function Dashboard() {
                         </p>
                         {m.status === "approved" && (
                           <p className="mt-1 text-sm">
-                            Your rate:{" "}
-                            <strong>{Math.round(Number(m.commission_rate) * 100)}%</strong>
-                            {Number(m.commission_rate) < 0.1 &&
-                              " · grow your sales to move up to 10% within your first 6 months"}
+                            Your rate: <strong>{rateLabel(m.program_id, m.commission_rate)}</strong>
+                            {m.program_id === "amare"
+                              ? Number(m.commission_rate) < TOP_RATE / 100 &&
+                                ` · move up the ladder to ${TOP_RATE}% based on your performance`
+                              : Number(m.commission_rate) < 0.1 &&
+                                " · grow your sales to move up to 10% within your first 6 months"}
                           </p>
                         )}
                       </div>
@@ -296,11 +303,13 @@ function AmbassadorShell({
   name,
   email,
   isStaff,
+  showHub,
   children,
 }: {
   name: string;
   email: string;
   isStaff: boolean;
+  showHub: boolean;
   children: (section: SectionId) => React.ReactNode;
 }) {
   const [section, setSection] = useState<SectionId>("overview");
@@ -331,6 +340,15 @@ function AmbassadorShell({
           <BookOpen className="h-4 w-4" aria-hidden="true" />
           Resources
         </Link>
+        {showHub && (
+          <Link
+            to="/dashboard/hub"
+            className={`${item} text-joat-body hover:bg-joat-surface hover:text-joat-cream`}
+          >
+            <Rocket className="h-4 w-4" aria-hidden="true" />
+            ABP Ambassador Hub
+          </Link>
+        )}
         {isStaff && (
           <Link
             to="/admin"

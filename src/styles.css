@@ -376,3 +376,172 @@ html.portal input[type="radio"] {
 html.portal th {
   color: var(--color-joat-cream);
 }
+
+/* ─── ABP Ambassador Hub (/dashboard/hub) ──────────────────────────────────
+   Amare's Big Planet's own palette, scoped to .abp-hub so the rest of the
+   portal keeps JOAT's. Light by default, dark when the system asks for it. */
+html.portal .abp-hub {
+  --abp-space: #071a4a;
+  --abp-deep: #04102f;
+  --abp-glow: #2fa8ff;
+  --abp-orange: #ffa21f;
+  --abp-bg: #f4f7ff;
+  --abp-card: #ffffff;
+  --abp-ink: #0b1a3f;
+  --abp-muted: #46557d;
+  --abp-line: #d6e0f5;
+  --abp-await: #9a5300;
+  --abp-yes: #157a3c;
+  --abp-no: #c0322b;
+  color-scheme: light;
+  background: var(--abp-bg);
+  color: var(--abp-ink);
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+@media (prefers-color-scheme: dark) {
+  html.portal .abp-hub {
+    --abp-bg: #050d26;
+    --abp-card: #0b1a45;
+    --abp-ink: #eaf1ff;
+    --abp-muted: #a9b9e0;
+    --abp-line: #1e3474;
+    --abp-await: #ffa21f;
+    --abp-yes: #4ade80;
+    --abp-no: #ff7b72;
+    color-scheme: dark;
+  }
+}
+html.portal .abp-hub :is(h1, h2, h3) {
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+  color: inherit;
+  line-height: 1.15;
+}
+html.portal .abp-hub h3 {
+  font-weight: 600;
+}
+html.portal .abp-hub :focus-visible {
+  outline: 3px solid var(--abp-glow);
+  outline-offset: 3px;
+}
+.abp-hero {
+  color: #eaf1ff;
+  background:
+    radial-gradient(1.5px 1.5px at 24px 38px, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 110px 140px, #cfe6ff 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 190px 60px, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 70px 200px, #fff 50%, transparent 52%),
+    radial-gradient(2px 2px at 160px 230px, #bfe0ff 50%, transparent 52%),
+    radial-gradient(1px 1px at 240px 170px, #fff 50%, transparent 52%),
+    radial-gradient(ellipse 80% 70% at 70% 30%, #1650b8 0%, var(--abp-space) 50%, var(--abp-deep) 100%);
+  background-size:
+    260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 100% 100%;
+}
+.abp-card {
+  background: var(--abp-card);
+  border: 1px solid var(--abp-line);
+  border-radius: 18px;
+  transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+}
+.abp-card-hover:hover,
+.abp-card-hover:focus-visible {
+  border-color: var(--abp-glow);
+  box-shadow: 0 10px 34px -10px color-mix(in srgb, var(--abp-glow) 55%, transparent);
+  transform: translateY(-2px);
+}
+.abp-muted {
+  color: var(--abp-muted);
+}
+.abp-btn {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-weight: 700;
+  font-size: 15px;
+  background: var(--abp-space);
+  color: #fff;
+  border: 2px solid var(--abp-space);
+  transition: box-shadow 0.25s, background 0.25s;
+}
+.abp-btn:hover {
+  box-shadow: 0 6px 22px -6px color-mix(in srgb, var(--abp-glow) 70%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .abp-btn {
+    background: var(--abp-glow);
+    border-color: var(--abp-glow);
+    color: var(--abp-deep);
+  }
+}
+.abp-btn-orange {
+  background: var(--abp-orange);
+  border-color: var(--abp-orange);
+  color: var(--abp-deep);
+}
+.abp-await {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  border: 2px dashed var(--abp-orange);
+  border-radius: 999px;
+  padding: 0.15rem 0.8rem;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--abp-await);
+  background: color-mix(in srgb, var(--abp-orange) 10%, transparent);
+}
+.abp-hero .abp-await {
+  color: var(--abp-orange);
+}
+.abp-step {
+  display: inline-flex;
+  height: 32px;
+  width: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--abp-orange);
+  color: var(--abp-deep);
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+}
+.abp-play {
+  display: flex;
+  height: 76px;
+  width: 76px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--abp-orange);
+  color: var(--abp-deep);
+  animation: abp-pulse 2.2s ease-out infinite;
+}
+@keyframes abp-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--abp-orange) 65%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 22px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abp-play {
+    animation: none;
+  }
+  .abp-card,
+  .abp-btn {
+    transition: none;
+  }
+  .abp-card-hover:hover {
+    transform: none;
+  }
+}

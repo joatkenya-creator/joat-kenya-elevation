@@ -112,7 +112,7 @@ export function useReview() {
   });
 }
 
-/** Moves an ambassador between the 8% starting rate and the 10% growth rate. */
+/** Sets an ambassador's rate: Amare's ladder (8/10/15/20%) or JOAT's 8%/10%. */
 export function useSetRate() {
   const queryClient = useQueryClient();
   return useMutation({

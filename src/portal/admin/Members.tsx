@@ -2,12 +2,15 @@ import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import {
   canReview,
+  PROGRAM_RATES,
   friendlyError,
   isSuperAdmin,
+  rateLabel,
   type Account,
   type MembershipStatus,
 } from "../account";
 import { downloadCsv } from "../csv";
+import { TOP_RATE } from "../hub-content";
 import { Ban, X } from "lucide-react";
 import { ErrorNote, Loading, StatusBadge, dangerButtonClass, inputClass } from "../ui";
 import {
@@ -157,7 +160,7 @@ function MemberCard(props: {
             {p?.country} · {props.programName} · {m.status === "pending" ? "applied" : "since"}{" "}
             {formatDate(m.status_changed_at)}
             {m.status !== "pending" && ` · code ${m.ref_code}`}
-            {m.status !== "pending" && ` · ${Math.round(Number(m.commission_rate) * 100)}% rate`}
+            {m.status !== "pending" && ` · ${rateLabel(m.program_id, m.commission_rate)} rate`}
           </p>
         </div>
         <StatusBadge status={m.status} />
@@ -207,14 +210,18 @@ function MemberCard(props: {
   );
 }
 
-// Everyone starts at 8%; staff move ambassadors who grow their sales to 10%
-// (reviewed within 6 months of joining). Only sales after the change use it.
+// Everyone starts at 8%. Amare: staff move ambassadors along the ladder
+// (10/15/20%) based on performance. JOAT: up to 10% (reviewed within 6 months
+// of joining). Only sales after the change use the new rate.
 function RateControl({ member }: { member: MemberRow }) {
   const setRate = useSetRate();
   const [reason, setReason] = useState("");
-  const [asking, setAsking] = useState(false);
-  const atGrowth = Number(member.commission_rate) >= 0.1;
-  const next = atGrowth ? 0.08 : 0.1;
+  const [next, setNext] = useState<number | null>(null);
+  const asking = next !== null;
+  const setAsking = (on: boolean) => !on && setNext(null);
+  const current = Math.round(Number(member.commission_rate) * 100);
+  const options = (PROGRAM_RATES[member.program_id] ?? []).filter((r) => r !== current);
+  const label = (pct: number) => rateLabel(member.program_id, pct / 100);
   const review = new Date(member.created_at);
   review.setMonth(review.getMonth() + 6);
   const id = `rate-${member.profile_id}-${member.program_id}`;
@@ -223,21 +230,32 @@ function RateControl({ member }: { member: MemberRow }) {
     <div className="mt-3 space-y-2 text-sm">
       {!asking ? (
         <p className="flex flex-wrap items-center gap-2 text-muted-foreground">
-          {atGrowth
-            ? "On the 10% growth rate."
-            : `On the 8% starting rate. 6-month review: ${formatDate(review.toISOString())}.`}
-          <button
-            type="button"
-            onClick={() => setAsking(true)}
-            className="rounded-md border border-border px-3 py-1.5 text-foreground hover:bg-muted"
-          >
-            {atGrowth ? "Back to 8%…" : "Move to 10%…"}
-          </button>
+          On {label(current)}.
+          {member.program_id === "joat" &&
+            current === 8 &&
+            ` 6-month review: ${formatDate(review.toISOString())}.`}
+          {member.program_id === "amare" && current === TOP_RATE && (
+            <span className="basis-full">
+              Joined {formatDate(member.created_at)}. If they reached {TOP_RATE}% within their first
+              year, they keep it while they post at least twice a month and share a Family
+              Connection video each quarter. Check both before moving them down.
+            </span>
+          )}
+          {options.map((pct) => (
+            <button
+              key={pct}
+              type="button"
+              onClick={() => setNext(pct)}
+              className="min-h-11 rounded-md border border-border px-3 py-1.5 text-foreground hover:bg-muted"
+            >
+              {pct < current ? "Back to" : "Move to"} {label(pct)}…
+            </button>
+          ))}
         </p>
       ) : (
         <div className="space-y-2">
           <label htmlFor={id} className="text-muted-foreground">
-            Reason for moving to {next * 100}% (kept in the activity log). Applies to new sales
+            Reason for moving to {label(next!)} (kept in the activity log). Applies to new sales
             only.
           </label>
           <input
@@ -255,7 +273,7 @@ function RateControl({ member }: { member: MemberRow }) {
                   {
                     profileId: member.profile_id,
                     programId: member.program_id,
-                    rate: next,
+                    rate: next! / 100,
                     reason: reason.trim(),
                   },
                   { onSuccess: () => setAsking(false) },
@@ -263,7 +281,7 @@ function RateControl({ member }: { member: MemberRow }) {
               }
               className="rounded-md bg-primary px-3 py-1.5 text-primary-foreground disabled:opacity-60"
             >
-              Confirm {next * 100}%
+              Confirm {label(next!)}
             </button>
             <button
               type="button"

@@ -39,7 +39,7 @@ const CARDS: Card[] = [
     to: "/programs/amare",
     title: "Amare's Big Planet",
     text: "Recommend Amare's Big Planet, a children's learning brand for every child, including autistic and other neurodivergent children, with songs, videos, the Drawalet letter-tracing app and an online shop, to parents and families.",
-    basis: "8% of eligible net product sales from the Amare shop, rising to 10% as you grow.",
+    basis: "8% of eligible net product sales from the Amare shop, rising to 20% as you grow.",
     icon: BookOpen,
     x: 1600 - 70 - W,
     y: 265,
