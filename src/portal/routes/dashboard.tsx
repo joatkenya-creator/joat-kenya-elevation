@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import {
   ACTIVE_STATUSES,
   friendlyError,
+  isAmareMember,
   useAccount,
   usePrograms,
   type MembershipStatus,
@@ -20,6 +21,7 @@ import {
   LayoutDashboard,
   Link2,
   LogOut,
+  Rocket,
   Receipt,
   Settings,
   ShieldCheck,
@@ -72,6 +74,7 @@ function Dashboard() {
         name={profile.full_name}
         email={session.user.email ?? ""}
         isStaff={staff.length > 0}
+        showHub={isAmareMember(account.data)}
       >
         {(section) => (
           <>
@@ -296,11 +299,13 @@ function AmbassadorShell({
   name,
   email,
   isStaff,
+  showHub,
   children,
 }: {
   name: string;
   email: string;
   isStaff: boolean;
+  showHub: boolean;
   children: (section: SectionId) => React.ReactNode;
 }) {
   const [section, setSection] = useState<SectionId>("overview");
@@ -331,6 +336,15 @@ function AmbassadorShell({
           <BookOpen className="h-4 w-4" aria-hidden="true" />
           Resources
         </Link>
+        {showHub && (
+          <Link
+            to="/dashboard/hub"
+            className={`${item} text-joat-body hover:bg-joat-surface hover:text-joat-cream`}
+          >
+            <Rocket className="h-4 w-4" aria-hidden="true" />
+            ABP Ambassador Hub
+          </Link>
+        )}
         {isStaff && (
           <Link
             to="/admin"
