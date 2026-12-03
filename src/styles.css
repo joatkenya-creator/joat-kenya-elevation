@@ -419,7 +419,6 @@ html.portal .abp-hub :is(h1, h2, h3) {
   letter-spacing: 0;
   color: inherit;
   line-height: 1.15;
-  margin: 0;
 }
 html.portal .abp-hub h3 {
   font-weight: 600;

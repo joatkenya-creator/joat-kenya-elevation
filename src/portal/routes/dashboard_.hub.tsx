@@ -161,7 +161,7 @@ function IntroVideo() {
       <img
         src={abpLogo}
         alt=""
-        className="absolute inset-0 h-full w-full object-contain opacity-80"
+        className="absolute left-1/2 top-1/2 aspect-square h-[82%] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover shadow-[0_0_60px_-10px_rgba(47,168,255,0.7)]"
       />
       {source ? (
         <button
