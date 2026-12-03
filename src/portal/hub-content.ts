@@ -79,8 +79,8 @@ export const CONTACTS: HubContact[] = [
   },
   {
     role: "Ambassador group chat",
-    name: "Group chat",
-    title: "Platform and invite link",
+    name: "Platform and invite link",
+    title: "",
     action: { label: "Join the group chat", url: "", verified: false },
   },
 ];

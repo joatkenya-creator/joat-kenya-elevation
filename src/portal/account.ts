@@ -107,6 +107,12 @@ export const canSee = (staff: Account["staff"], programId: string) =>
 export const isSuperAdmin = (staff: Account["staff"]) =>
   staff.some((s) => s.role === "super_admin");
 
+/** Approved or suspended in the Amare programme: can open the ABP Ambassador Hub. */
+export const isAmareMember = (account: Account | undefined) =>
+  !!account?.memberships.some(
+    (m) => m.program_id === "amare" && (m.status === "approved" || m.status === "suspended"),
+  );
+
 /** Memberships in these states block a new application to the same programme. */
 export const ACTIVE_STATUSES: MembershipStatus[] = ["pending", "approved", "suspended"];
 

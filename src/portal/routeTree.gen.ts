@@ -19,6 +19,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as DashboardHubRouteImport } from './routes/dashboard_.hub'
 import { Route as ProgramsAmareRouteImport } from './routes/programs.amare'
 import { Route as ProgramsJoatRouteImport } from './routes/programs.joat'
 
@@ -72,6 +73,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardHubRoute = DashboardHubRouteImport.update({
+  id: '/dashboard_/hub',
+  path: '/dashboard/hub',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgramsAmareRoute = ProgramsAmareRouteImport.update({
   id: '/programs/amare',
   path: '/programs/amare',
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
   '/terms': typeof TermsRoute
+  '/dashboard/hub': typeof DashboardHubRoute
   '/programs/amare': typeof ProgramsAmareRoute
   '/programs/joat': typeof ProgramsJoatRoute
 }
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
   '/terms': typeof TermsRoute
+  '/dashboard/hub': typeof DashboardHubRoute
   '/programs/amare': typeof ProgramsAmareRoute
   '/programs/joat': typeof ProgramsJoatRoute
 }
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
   '/terms': typeof TermsRoute
+  '/dashboard_/hub': typeof DashboardHubRoute
   '/programs/amare': typeof ProgramsAmareRoute
   '/programs/joat': typeof ProgramsJoatRoute
 }
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/resources'
     | '/terms'
+    | '/dashboard/hub'
     | '/programs/amare'
     | '/programs/joat'
   fileRoutesByTo: FileRoutesByTo
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/resources'
     | '/terms'
+    | '/dashboard/hub'
     | '/programs/amare'
     | '/programs/joat'
   id:
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/resources'
     | '/terms'
+    | '/dashboard_/hub'
     | '/programs/amare'
     | '/programs/joat'
   fileRoutesById: FileRoutesById
@@ -182,6 +194,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ResourcesRoute: typeof ResourcesRoute
   TermsRoute: typeof TermsRoute
+  DashboardHubRoute: typeof DashboardHubRoute
   ProgramsAmareRoute: typeof ProgramsAmareRoute
   ProgramsJoatRoute: typeof ProgramsJoatRoute
 }
@@ -258,6 +271,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard_/hub': {
+      id: '/dashboard_/hub'
+      path: '/dashboard/hub'
+      fullPath: '/dashboard/hub'
+      preLoaderRoute: typeof DashboardHubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/programs/amare': {
       id: '/programs/amare'
       path: '/programs/amare'
@@ -286,6 +306,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ResourcesRoute: ResourcesRoute,
   TermsRoute: TermsRoute,
+  DashboardHubRoute: DashboardHubRoute,
   ProgramsAmareRoute: ProgramsAmareRoute,
   ProgramsJoatRoute: ProgramsJoatRoute,
 }
