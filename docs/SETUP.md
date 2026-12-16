@@ -61,7 +61,7 @@ If multiple email channels are set, **all of them fire** — useful to e.g. send
 
 ## Calendly link
 
-The Book buttons open Calendly's popup widget pointed at `https://calendly.com/joatkenya120/30min` (matches the original joatkenya.com site). Update [src/lib/links.ts](../src/lib/links.ts) (`EXTERNAL.calendly`) if the booking URL ever changes.
+The Book buttons open Calendly's popup widget pointed at `https://calendly.com/joatkenya120/consultation` (matches the original joatkenya.com site). Update [src/lib/links.ts](../src/lib/links.ts) (`EXTERNAL.calendly`) if the booking URL ever changes.
 
 ## Social URLs
 
