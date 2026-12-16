@@ -12,7 +12,7 @@ export const EXTERNAL = {
   biobizApkRelease: "https://github.com/Katiechi/biobiz/releases/latest/download/app-release.apk",
   majobo: "https://www.majobokenya.com/",
   amareYoutube: "https://www.youtube.com/@amaresbigplanet/featured",
-  calendly: "https://calendly.com/joatkenya120/30min",
+  calendly: "https://calendly.com/joatkenya120/consultation",
 };
 
 export const LEGAL_LINKS = {
