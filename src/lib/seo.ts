@@ -30,7 +30,7 @@ export function seo({
       {
         name: "keywords",
         content:
-          "JOAT Kenya, J.O.A.T. Kenya, elite virtual assistants, virtual assistant services, AI automation, lead generation, real estate virtual assistant, software development, mobile app development, web development, digital marketing, AI solutions, media production, animation studio, children's digital education, BioBiz, Majobo Kenya",
+          "JOAT Kenya, J.O.A.T. Kenya, AI automation, AI agents, software development, lead generation, marketing media, mobile app development, web development, digital marketing, AI solutions, media production, animation studio, children's digital education, BioBiz, Majobo Kenya",
       },
       { name: "author", content: "J.O.A.T." },
       { name: "robots", content: noindex ? "noindex, nofollow" : "index, follow" },
@@ -61,9 +61,9 @@ export const organizationJsonLd = {
   email: "admin@joatkenya.com",
   telephone: "+254142378150",
   slogan:
-    "Elite virtual assistants, AI automation and lead generation. Built in-house. Delivered worldwide.",
+    "AI automation, technology, marketing and media. Built in-house. Delivered worldwide.",
   description:
-    "An elite virtual assistant, AI automation and lead-generation partner, backed by in-house software development, media production and children's digital education capabilities for clients worldwide.",
+    "An AI, technology and marketing media partner: AI automation, custom software, lead-generation marketing and media production, plus children's digital education, for clients worldwide.",
   foundingLocation: {
     "@type": "Place",
     name: "Kiambu, Kenya",
@@ -112,7 +112,6 @@ export const organizationJsonLd = {
     { "@type": "CreativeWork", name: "Full knowledge file", url: `${SITE_URL}/llms-full.txt` },
   ],
   knowsAbout: [
-    "Virtual assistant services",
     "AI automation",
     "Lead generation",
     "Software development",
@@ -213,9 +212,8 @@ export function breadcrumbJsonLd(name: string, path: string) {
 /**
  * Catalog of our services + products as schema.org "Service" entries — gives
  * Google a structured view of what JOAT actually offers. Ordered to lead with
- * the core positioning (Virtual Assistants, AI & Automation, Marketing & Lead
- * Generation); Software Development, Media and Children's Education are
- * supporting in-house capabilities, listed after.
+ * the core positioning (AI & Automation, Software Development, Marketing &
+ * Lead Generation, Media & Content); everything else follows.
  */
 export const servicesCatalogJsonLd = {
   "@context": "https://schema.org",
@@ -225,18 +223,18 @@ export const servicesCatalogJsonLd = {
     {
       "@type": "Service",
       position: 1,
-      name: "Virtual Assistants",
+      name: "AI & Automation",
       description:
-        "Elite AI-run and human virtual assistants for lead response, CRM and operations, starting with real estate.",
+        "Claude/OpenRouter integrations, chatbots, meeting summaries, live translation and agentic workflow automation.",
       provider: { "@type": "Organization", name: "J.O.A.T.", url: SITE_URL },
       areaServed: "Worldwide",
     },
     {
       "@type": "Service",
       position: 2,
-      name: "AI & Automation",
+      name: "Software Development",
       description:
-        "Claude/OpenRouter integrations, chatbots, meeting summaries, live translation and agentic workflow automation.",
+        "Custom mobile apps, websites and AI-integrated products, designed, built and delivered end-to-end.",
       provider: { "@type": "Organization", name: "J.O.A.T.", url: SITE_URL },
       areaServed: "Worldwide",
     },
@@ -252,15 +250,6 @@ export const servicesCatalogJsonLd = {
     {
       "@type": "Service",
       position: 4,
-      name: "Software Development",
-      description:
-        "Custom mobile apps, websites and AI-integrated products, designed, built and delivered end-to-end.",
-      provider: { "@type": "Organization", name: "J.O.A.T.", url: SITE_URL },
-      areaServed: "Worldwide",
-    },
-    {
-      "@type": "Service",
-      position: 5,
       name: "Media & Content Production",
       description:
         "Animation, video and 3D in Blender: film-quality work for products, classrooms and brands.",
@@ -269,7 +258,7 @@ export const servicesCatalogJsonLd = {
     },
     {
       "@type": "Service",
-      position: 6,
+      position: 5,
       name: "Children's Digital Education",
       description:
         "Curriculum-aligned animated content, learning games and interactive activities for ages 1–8.",
@@ -277,18 +266,8 @@ export const servicesCatalogJsonLd = {
       areaServed: "Worldwide",
     },
     {
-      "@type": "Service",
-      position: 7,
-      name: "Real Estate Virtual Assistant",
-      description:
-        "AI Inside Sales Agent (ISA) for sub-5-minute lead response, or a dedicated human VA for MLS, CRM and transaction coordination.",
-      provider: { "@type": "Organization", name: "J.O.A.T.", url: SITE_URL },
-      areaServed: "Worldwide",
-      url: `${SITE_URL}/real-estate-virtual-assistant`,
-    },
-    {
       "@type": "SoftwareApplication",
-      position: 8,
+      position: 6,
       name: "BioBiz",
       description:
         "Digital business-card app with AI meeting notes and live foreign-language to English transcription.",
@@ -298,7 +277,7 @@ export const servicesCatalogJsonLd = {
     },
     {
       "@type": "WebSite",
-      position: 9,
+      position: 7,
       name: "Majobo Kenya",
       description: "Jobs marketplace with 1,000+ AI-classified listings.",
       url: "https://www.majobokenya.com/",
@@ -333,7 +312,7 @@ export const localBusinessJsonLd = {
   email: "admin@joatkenya.com",
   telephone: "+254142378150",
   description:
-    "An elite virtual assistant, AI automation and lead-generation partner, backed by in-house software development, media production and children's digital education capabilities for clients worldwide.",
+    "An AI, technology and marketing media partner: AI automation, custom software, lead-generation marketing and media production, plus children's digital education, for clients worldwide.",
   priceRange: "$$",
   areaServed: "Worldwide",
   address: {
@@ -343,7 +322,6 @@ export const localBusinessJsonLd = {
     addressCountry: "KE",
   },
   serviceType: [
-    "Virtual assistant services",
     "AI automation",
     "Lead generation",
     "Software development",

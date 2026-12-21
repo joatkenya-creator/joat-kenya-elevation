@@ -10,9 +10,9 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
   head: () => ({
     ...seo({
-      title: "About | JOAT: Elite VA, AI Automation & Lead Generation",
+      title: "About | JOAT: AI, Technology, Marketing & Media",
       description:
-        "JOAT is an elite virtual assistant, AI automation and lead-generation partner, backed by in-house software, media and children's digital education capabilities.",
+        "JOAT is an AI, technology and marketing media partner: AI automation, custom software, marketing and media production, plus children's digital education.",
       path: "/about",
     }),
     scripts: [

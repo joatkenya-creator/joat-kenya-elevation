@@ -296,6 +296,6 @@ export const TRUST_POINTS = [
   {
     stat: "100%",
     label: "Delivered in-house",
-    text: "Virtual assistants, AI automation, lead generation, software, media and children's education are all built and delivered by our own team.",
+    text: "AI automation, software, marketing, media and children's education are all built and delivered by our own team.",
   },
 ];

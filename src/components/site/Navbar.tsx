@@ -27,7 +27,6 @@ const companyLinks = [
 // `consult` just pre-fills the service area and message for that pillar.
 const consultationLinks = [
   { label: "Kenya Market Entry & Relocation", href: "/kenya-consultation" },
-  { label: "VA Consulting", href: "/contact?consult=va" },
   { label: "AI & Automation Consulting", href: "/contact?consult=ai" },
   { label: "Marketing & Lead Gen Consulting", href: "/contact?consult=marketing" },
 ];
@@ -140,9 +139,9 @@ export function Navbar() {
             className="h-10 lg:h-14 w-auto object-contain shrink-0"
           />
           <div className="text-[10px] leading-tight tracking-[0.2em] uppercase text-muted-foreground hidden xl:block">
-            VA · AI Automation
+            AI · Technology
             <br />
-            Lead Gen
+            Marketing &amp; Media
           </div>
         </Link>
 

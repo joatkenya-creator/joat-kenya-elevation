@@ -23,7 +23,6 @@ import { breadcrumbJsonLd, faqPageJsonLd, seo } from "@/lib/seo";
 import { FALLBACK_SERVICES } from "@/data/services-catalog";
 import siteHome from "@/assets/affiliate/site-home.webp";
 import siteServices from "@/assets/affiliate/site-services.webp";
-import siteVa from "@/assets/affiliate/site-va.webp";
 
 /**
  * JOAT Global programme terms. The single place to change them.
@@ -64,7 +63,7 @@ const usd = (n: number) =>
 const faqs = [
   {
     q: "Who can become a JOAT Global partner?",
-    a: "Anyone who works with businesses that could use our virtual assistants, AI and automation, marketing, software or media services: consultants, agencies, advisers and community leaders. Every application is reviewed by our team.",
+    a: "Anyone who works with businesses that could use our AI and automation, software, marketing or media services: consultants, agencies, advisers and community leaders. Every application is reviewed by our team.",
   },
   {
     q: "What exactly earns commission?",
@@ -101,7 +100,7 @@ export const Route = createFileRoute("/affiliate")({
   head: () => ({
     ...seo({
       title: "Partner Program: Earn by Referring Clients | JOAT Global",
-      description: `Refer businesses to JOAT Global's virtual assistant, AI, marketing and software services and earn ${PROGRAMME.ratePct}% of their first paid invoice. Free to join.`,
+      description: `Refer businesses to JOAT Global's AI, software, marketing and media services and earn ${PROGRAMME.ratePct}% of their first paid invoice. Free to join.`,
       path: "/affiliate",
       image: "https://joat-global.com/og/affiliate.png",
     }),
@@ -475,7 +474,7 @@ function Why() {
     },
     {
       title: "Easy to recommend",
-      text: "One partner for virtual assistants, AI and automation, marketing, software and media, so most businesses need at least one of them.",
+      text: "One partner for AI and automation, software, marketing and media, so most businesses need at least one of them.",
       mock: (
         <Mock label="Our services">
           <div className="flex flex-wrap gap-1.5">
@@ -602,13 +601,12 @@ function Recommending() {
   const shots = [
     {
       src: siteHome,
-      alt: "The JOAT Global homepage: elite virtual assistants, AI automation and lead generation",
+      alt: "The JOAT Global homepage",
     },
     {
       src: siteServices,
-      alt: "The JOAT Global services page, opening with the Virtual Assistants service",
+      alt: "The JOAT Global services page",
     },
-    { src: siteVa, alt: "The JOAT Global real estate virtual assistant services page" },
   ];
   return (
     <section className="dark py-20 lg:py-24 bg-(--joat-navy-deep) text-foreground">
@@ -616,9 +614,9 @@ function Recommending() {
         <SectionHead
           eyebrow="What you'll be recommending"
           title="Services businesses already need."
-          intro="JOAT Global places virtual assistants inside businesses, automates their busywork with AI, and runs marketing built to bring in leads, with in-house software and media teams behind it."
+          intro="JOAT Global automates businesses' busywork with AI, builds their software, and produces marketing and media built to bring in leads, all from in-house teams."
         />
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid md:grid-cols-2 gap-4">
           {shots.map((s) => (
             <img
               key={s.src}
@@ -660,7 +658,7 @@ function WhoFor() {
     {
       icon: Briefcase,
       title: "Business consultants and advisers",
-      idea: "A short post on the admin tasks you see clients drowning in, and how a virtual assistant takes them off their plate.",
+      idea: "A short post on the manual work you see clients drowning in, and how AI automation takes it off their plate.",
     },
     {
       icon: Megaphone,

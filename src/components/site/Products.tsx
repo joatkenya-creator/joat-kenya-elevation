@@ -33,7 +33,6 @@ import amare from "@/assets/amare-planet.webp";
 import roblox from "@/assets/roblox-world.webp";
 import talent from "@/assets/talent.webp";
 import majoboLogo from "@/assets/majobo-logo.webp";
-import { realEstateVAOverview } from "@/data/real-estate-va";
 import type { CTA, Product } from "@/lib/product-types";
 
 const BIOBIZ_PLAY_STORE = "https://play.google.com/store/apps/details?id=com.biobiz.biobiz_mobile";
@@ -577,11 +576,9 @@ const BlenderExtra = (
   </div>
 );
 
-// Ordered to lead with the core positioning (Virtual Assistants, AI &
-// Automation, Marketing & Lead Generation); BioBiz, Software Development and
-// Blender are supporting in-house capabilities, listed after.
+// Ordered to lead with the core positioning (AI & Automation, Marketing &
+// Media, Software); BioBiz, Blender and the rest follow.
 export const products: Product[] = [
-  realEstateVAOverview,
   {
     id: "ai-chatbot",
     badge: "AI Support Chatbot",

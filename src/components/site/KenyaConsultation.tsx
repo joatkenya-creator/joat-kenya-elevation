@@ -396,18 +396,14 @@ export function KenyaConsultation() {
               <p className="mt-3">
                 The difficulty is selection and management rather than availability. Applications
                 arrive in volume, references need checking properly, and remote-managed teams need
-                clear structure, supervision and a route for people to grow. J.O.A.T. staffs
-                and manages teams for international clients as a core service line, so this part of
+                clear structure, supervision and a route for people to grow. J.O.A.T. builds
+                and manages its own engineering, marketing and media teams here, so this part of
                 the conversation comes from direct experience rather than theory. You can see how we
                 do it on our{" "}
                 <a href="/services" className="text-gold hover:underline">
                   services page
-                </a>{" "}
-                and in the{" "}
-                <a href="/real-estate-virtual-assistant" className="text-gold hover:underline">
-                  real estate virtual assistant
-                </a>{" "}
-                line built on the same model.
+                </a>
+                .
               </p>
             </div>
 
@@ -588,9 +584,8 @@ export function KenyaConsultation() {
             </h2>
             <p className="mt-5 text-muted-foreground leading-relaxed">
               J.O.A.T. (Jack Urban Services Ltd) operates from The Brick Mall on Kiambu Road,
-              Thindigua. We provide virtual assistants, AI automation and lead generation, backed by
-              in-house software development, media production and children&apos;s digital education
-              capabilities, for clients in Kenya and worldwide. Every view you get in a consultation
+              Thindigua. We provide AI automation, software development and marketing media, backed by
+              in-house production and children&apos;s digital education capabilities, for clients in Kenya and worldwide. Every view you get in a consultation
               comes from running that business in this market.
             </p>
           </div>

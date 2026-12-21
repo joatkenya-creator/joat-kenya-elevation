@@ -28,7 +28,7 @@ const CARDS: Card[] = [
     id: "joat",
     to: "/programs/joat",
     title: "JOAT Global",
-    text: "Refer businesses to JOAT Global for virtual assistants, AI and automation, marketing and lead generation, software development and media production.",
+    text: "Refer businesses to JOAT Global for AI and automation, software development, marketing and lead generation, and media production.",
     basis: "8% of the first invoice paid by each client you refer, rising to 10% as you grow.",
     icon: Briefcase,
     x: 70,

@@ -23,15 +23,15 @@ import { Honeypot } from "./Honeypot";
 
 const services = [
   "General Inquiry",
-  "Virtual Assistant",
   "AI & Automation",
-  "Marketing & Lead Generation",
   "Software Development",
+  "Marketing & Lead Generation",
   "Media & Content Production",
   "Children's Digital Education",
   "Biobiz / Product Inquiry",
   "Animation / Blender",
   "Paid Consultation",
+  "Virtual Assistant",
   "Other",
 ];
 
@@ -244,11 +244,11 @@ export function Contact() {
           <div>
             <div className="text-xs uppercase tracking-[0.3em] text-gold mb-4">Consultation</div>
             <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground leading-tight">
-              Get expert guidance on VA, AI automation &amp; lead generation.
+              Get expert guidance on AI, technology &amp; marketing.
             </h3>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed">
               Not sure where to start? Book dedicated, one-on-one time with our team to talk through
-              your virtual assistant, automation or lead-generation strategy. A professional
+              your AI, software or marketing strategy. A professional
               consulting fee applies, we&apos;ll share the details when we connect.
             </p>
             <button

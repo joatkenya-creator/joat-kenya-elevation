@@ -36,23 +36,22 @@ export function Hero() {
 
       <div className="relative max-w-4xl mx-auto px-5 lg:px-8 text-center">
         <div className="inline-flex items-center gap-2 rounded-full border border-(--border) bg-card px-4 py-1.5 text-xs font-medium text-gold mb-6">
-          Elite VA, AI Automation &amp; Lead Generation
+          AI · Technology · Marketing &amp; Media
         </div>
 
         <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold leading-[1.05] text-foreground">
-          Elite Virtual Assistants.{" "}
-          <span className="text-(--joat-red)">AI Automation. Lead Generation.</span>
+          AI Automation. Technology.{" "}
+          <span className="text-(--joat-red)">Marketing &amp; Media.</span>
         </h1>
 
         <p className="mt-5 text-lg lg:text-2xl font-semibold text-foreground/90">
-          Elite virtual assistants, AI-powered automation and marketing that generates real leads,
+          AI-powered automation, custom software and marketing media that generates real leads,
           built in-house by J.O.A.T.
         </p>
 
         <p className="mt-4 text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          We staff your business with elite virtual assistants, automate the busywork with AI, and
-          run marketing engineered to convert, backed by in-house software, media and education
-          capabilities for clients across Kenya and beyond.
+          We automate the busywork with AI, build the software your business runs on, and produce
+          marketing and media engineered to convert, for clients across Kenya and beyond.
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
