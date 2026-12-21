@@ -81,9 +81,9 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     ...seo({
-      title: "JOAT | Elite Virtual Assistants, AI Automation & Lead Generation",
+      title: "JOAT | AI Automation, Technology, Marketing & Media",
       description:
-        "JOAT delivers elite virtual assistants, AI automation and lead-generation marketing for growing businesses, backed by in-house software, media and education capabilities.",
+        "JOAT delivers AI automation, custom software and lead-generating marketing and media for growing businesses, built by in-house engineering and creative teams.",
     }),
     scripts: [
       {

@@ -64,7 +64,7 @@ const HEURISTIC_FALLBACKS: { match: RegExp; reply: string }[] = [
     match:
       /\b(what|who)\s+(is|are|does)\s+(j\.?\s*o\.?\s*a\.?\s*t\.?|joat)( kenya)?\b|\babout joat\b|tell me about joat|\bhistory\b/i,
     reply:
-      "J.O.A.T. (Jack of All Trades) Kenya is an elite virtual assistant, AI automation and lead-generation partner. We staff businesses with AI-run and human VAs, automate operations with AI, and run marketing that generates leads, backed by in-house software, media production and children's digital education. Want to talk to the team? Book a 30-min meeting from the Contact section.",
+      "J.O.A.T. (Jack of All Trades) Kenya is an AI, technology and marketing media partner. We automate operations with AI, build custom software, and produce marketing and media that generates leads, backed by in-house children's digital education. Want to talk to the team? Book a 30-min meeting from the Contact section.",
   },
   {
     match:
@@ -89,7 +89,7 @@ const HEURISTIC_FALLBACKS: { match: RegExp; reply: string }[] = [
     match:
       /^(help|menu|options)\s*[.!?]*\s*$|what can (you|u) (do|help)|what (can|do) you help|things you can|how can you assist/i,
     reply:
-      "I can answer questions about: our services (Virtual Assistants, AI & Automation, Marketing & Lead Generation, Software Development, Media & Content, Children's Digital Education); our packages (Foundation, Growth, Scale); our products (Real Estate VA, BioBiz, Majobo Kenya); booking a meeting; how to contact us; or how to apply for a role at JOAT. Which one?",
+      "I can answer questions about: our services (AI & Automation, Software Development, Marketing & Lead Generation, Media & Content, Children's Digital Education); our packages (Foundation, Growth, Scale); our products (AI tools, BioBiz, Majobo Kenya); booking a meeting; how to contact us; or how to apply for a role at JOAT. Which one?",
   },
   {
     match: /^(tell me more|more|elaborate|details|explain|go on)\s*[.!?]*\s*$/i,
@@ -311,7 +311,7 @@ const HEURISTIC_FALLBACKS: { match: RegExp; reply: string }[] = [
     match:
       /\bhire\b|\bhiring\b|recruit(er|ing|ment)?|outsourc|staffing|head ?hunt|find (a |me |us )?(talent|candidate|developer|engineer|hire)|need (a |to )?(talent|developer|engineer|hire|candidates?)|workforce|source (talent|candidates)|place (a |the )?candidate|virtual assistant|\bva\b/i,
     reply:
-      "We offer elite Virtual Assistants, a 24/7 AI Inside Sales Agent or a dedicated human VA for lead response, CRM and operations, currently for real estate, with more industries coming. See /real-estate-virtual-assistant for details, or share your needs via the Contact form. If you're posting a job listing instead, Majobo Kenya (majobokenya.com) is our public job board.",
+      "Our focus is AI automation, software, marketing and media, and we can add virtual assistant support on top of those engagements. Share your needs via the Contact form and we'll recommend the right setup. If you're posting a job listing instead, Majobo Kenya (majobokenya.com) is our public job board.",
   },
 
   // ===== Paid consultancy =====
@@ -333,7 +333,7 @@ const HEURISTIC_FALLBACKS: { match: RegExp; reply: string }[] = [
   {
     match: /\bservices?\b|what.+(do|offer)|capabilit|expertise|areas? (of work|of expertise)/i,
     reply:
-      "We deliver six core services: Virtual Assistants, AI & Automation, Marketing & Lead Generation, Software Development, Media & Content Production and Children's Digital Education. We also build our own products: Real Estate Virtual Assistant, BioBiz (digital business cards) and Majobo Kenya (jobs board). Which area interests you?",
+      "We deliver five core services: AI & Automation, Software Development, Marketing & Lead Generation, Media & Content Production and Children's Digital Education. We also build our own products: AI chatbots and automation tools, BioBiz (digital business cards) and Majobo Kenya (jobs board). Which area interests you?",
   },
 ];
 

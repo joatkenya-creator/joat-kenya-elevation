@@ -18,7 +18,7 @@ export const Route = createFileRoute("/programs/joat")({
   head: () =>
     portalSeo(
       "JOAT Global Referral Program: Earn Commission | JOAT Global Partners",
-      "Refer businesses to JOAT Global's virtual assistant, AI, software and marketing services, and earn commission, up to 10%, when they become paying clients.",
+      "Refer businesses to JOAT Global's AI, software, marketing and media services, and earn commission, up to 10%, when they become paying clients.",
       "/programs/joat",
     ),
   component: JoatProgram,
@@ -78,8 +78,8 @@ function JoatProgram() {
           ),
           body: (
             <>
-              JOAT Global helps businesses with virtual assistants, AI and automation, marketing and
-              lead generation, software development and media production. Commission is earned only
+              JOAT Global helps businesses with AI and automation, software development, marketing
+              and lead generation, and media production. Commission is earned only
               when a business you referred becomes a client and pays its first invoice.
             </>
           ),

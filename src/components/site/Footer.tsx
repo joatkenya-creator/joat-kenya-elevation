@@ -76,7 +76,7 @@ export function Footer() {
               className="h-14 sm:h-16 w-auto object-contain"
             />
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-sm">
-              Elite virtual assistants, AI automation and lead generation, built in-house.
+              AI automation, technology and marketing media, built in-house.
             </p>
             <div className="mt-5 flex gap-3">
               {socials.map(({ Icon, href, label }) => (
@@ -114,7 +114,6 @@ export function Footer() {
             <FooterCol
               title="Solutions"
               links={[
-                { l: "Real Estate Virtual Assistant", h: "/real-estate-virtual-assistant" },
                 { l: "BioBiz App", h: "/products#biobiz" },
                 { l: "Software Development", h: "/products#software" },
                 { l: "AI Marketing", h: "/products#ai-marketing" },

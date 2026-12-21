@@ -27,25 +27,11 @@ export type SvcItem = {
  * framer-motion, no supabase client) so importing it doesn't pull those into
  * the homepage's critical-path bundle.
  *
- * Ordered to lead with the core positioning (Virtual Assistants, AI &
- * Automation, Marketing & Lead Generation); Software Development, Media and
- * Children's Education are supporting in-house capabilities, listed after.
+ * Ordered to lead with the core positioning (AI & Automation, Software
+ * Development, Marketing & Lead Generation, Media & Content); Children's
+ * Education follows. Virtual Assistants is an add-on, not listed here.
  */
 export const FALLBACK_SERVICES: SvcItem[] = [
-  {
-    icon: Headset,
-    title: "Virtual Assistants",
-    summary:
-      "Elite AI-run and human virtual assistants, embedded in your business to handle leads, admin and operations.",
-    detail:
-      "From a 24/7 AI Inside Sales Agent to a dedicated, industry-literate human VA, we place elite virtual assistants inside your business to respond to leads, manage your CRM and pipeline, and carry the operational load, starting with real estate and expanding across industries.",
-    industries: ["Real estate", "Lead response (ISA)", "CRM & operations", "Executive support"],
-    outcomes: [
-      "Sub-5-minute lead response",
-      "Lower overhead than a full hire",
-      "Scales from AI-only to full-time",
-    ],
-  },
   {
     icon: Sparkles,
     title: "AI & Automation",
@@ -61,16 +47,6 @@ export const FALLBACK_SERVICES: SvcItem[] = [
     ],
   },
   {
-    icon: Megaphone,
-    title: "Marketing & Lead Generation",
-    summary:
-      "Generative campaigns and outbound systems built to fill your pipeline, not just grow followers.",
-    detail:
-      "We orchestrate AI and creative teams into brand-consistent campaigns, targeted outbound and paid ads, engineered around one outcome: qualified leads that convert, generated and optimized in hours rather than weeks.",
-    industries: ["Lead generation", "Paid ads", "Outbound campaigns", "Brand content"],
-    outcomes: ["More qualified leads", "Faster creative cycles", "Performance-driven growth"],
-  },
-  {
     icon: Code2,
     title: "Software Development",
     summary:
@@ -83,6 +59,16 @@ export const FALLBACK_SERVICES: SvcItem[] = [
       "Production-grade quality",
       "Scalable modern stacks",
     ],
+  },
+  {
+    icon: Megaphone,
+    title: "Marketing & Lead Generation",
+    summary:
+      "Generative campaigns and outbound systems built to fill your pipeline, not just grow followers.",
+    detail:
+      "We orchestrate AI and creative teams into brand-consistent campaigns, targeted outbound and paid ads, engineered around one outcome: qualified leads that convert, generated and optimized in hours rather than weeks.",
+    industries: ["Lead generation", "Paid ads", "Outbound campaigns", "Brand content"],
+    outcomes: ["More qualified leads", "Faster creative cycles", "Performance-driven growth"],
   },
   {
     icon: Clapperboard,

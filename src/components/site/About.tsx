@@ -25,14 +25,13 @@ export function About() {
             products of genuine quality, from the ground up.
           </p>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            Today we operate as an elite virtual assistant, AI automation and lead-generation
-            partner, staffing businesses with AI-run and human VAs, automating operations with AI,
-            and running marketing that fills pipelines, backed by in-house software, media and
-            education capabilities.
+            Today we operate as an AI, technology and marketing media partner: automating
+            operations with AI, building custom software, and producing the marketing and media
+            that fills pipelines, all from our in-house teams.
           </p>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We don't just deliver projects. We embed elite talent and AI into your operations,
-            generate the leads that grow your business, and build the technology behind it all,
+            We don't just deliver projects. We embed AI into your operations, generate the leads
+            that grow your business, and build the technology behind it all,
             delivered with the cadence of a modern tech company.
           </p>
         </m.div>
@@ -43,12 +42,12 @@ export function About() {
             {
               icon: Target,
               title: "Our Mission",
-              text: "Deliver elite virtual assistants, AI automation and lead generation that grow our clients' businesses, backed by world-class in-house software, media and education capabilities.",
+              text: "Deliver AI automation, technology and marketing media that grow our clients' businesses, built by world-class in-house engineering and creative teams.",
             },
             {
               icon: Eye,
               title: "Our Vision",
-              text: "To be the trusted elite VA, AI automation and lead-generation partner for growing businesses worldwide.",
+              text: "To be the trusted AI, technology and marketing media partner for growing businesses worldwide.",
             },
           ].map((c, i) => (
             <m.div

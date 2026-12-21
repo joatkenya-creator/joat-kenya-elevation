@@ -40,7 +40,7 @@ const DISCLOSURES = [
 ];
 
 const JOAT_POSTS = [
-  "Running a small business and short on time? JOAT Global offers virtual assistants, AI and automation, marketing and lead generation, software development and media production. Tell them what you need: [your link]\n\nI'm a JOAT Global ambassador and may earn a commission if you buy through my link.",
+  "Running a small business and short on time? JOAT Global offers AI and automation, software development, marketing and lead generation, and media production. Tell them what you need: [your link]\n\nI'm a JOAT Global ambassador and may earn a commission if you buy through my link.",
   "If you've been putting off automating the repetitive parts of your business, JOAT Global can help with AI and automation. Start the conversation here: [your link]\n\n#ad · I may earn a commission",
   "Need help with marketing or finding new leads? JOAT Global does marketing and lead generation for businesses. Details: [your link]\n\n#ad · I may earn a commission",
 ];

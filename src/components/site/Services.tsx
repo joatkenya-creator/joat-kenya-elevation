@@ -68,9 +68,8 @@ export function Services() {
           <div className="text-xs uppercase tracking-[0.3em] text-gold mb-4">Services</div>
           <h2 className="text-4xl lg:text-6xl font-bold text-foreground">What We Do</h2>
           <p className="mt-6 text-lg text-muted-foreground">
-            We place elite virtual assistants inside your business, automate the busywork with AI,
-            and run marketing engineered to generate leads, backed by in-house software, media and
-            education capabilities when you need them.
+            We automate the busywork with AI, build custom software, and produce marketing and media
+            engineered to generate leads, all delivered by our in-house teams.
           </p>
         </m.div>
 
