@@ -13,6 +13,10 @@ export const EXTERNAL = {
   majobo: "https://www.majobokenya.com/",
   amareYoutube: "https://www.youtube.com/@amaresbigplanet/featured",
   calendly: "https://calendly.com/joatkenya120/consultation",
+  // Google Calendar appointment schedule on joatkenya120 (1-hour Black Brand Consultation).
+  // Free Calendly allows only one active event type, which "calendly" above uses.
+  blackBrandBooking:
+    "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2J_UgnG3l-sP_JlsbyqoAb7WXIixgZlwUtvi9MRFgaSzIIBYAQOiHb3cSkapCRUeSgSWh2lwUf",
 };
 
 export const LEGAL_LINKS = {
