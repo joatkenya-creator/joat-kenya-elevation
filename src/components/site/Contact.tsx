@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { type ContactPayload } from "@/lib/contact";
 import { deliverViaWeb3Forms } from "@/lib/web3forms";
-import { SOCIAL_LINKS } from "@/lib/links";
+import { EXTERNAL, SOCIAL_LINKS } from "@/lib/links";
 import { openCalendly } from "@/lib/calendly";
 import { getReferralToken } from "@/lib/referral";
 import { supabase, UPLOADS_BUCKET } from "@/lib/supabase";
@@ -31,6 +31,7 @@ const services = [
   "Biobiz / Product Inquiry",
   "Animation / Blender",
   "Paid Consultation",
+  "Black Brand Consultation",
   "Virtual Assistant",
   "Other",
 ];
@@ -43,6 +44,8 @@ const CONSULT_PILLARS: Record<string, string> = {
   ai: "AI & Automation",
   marketing: "Marketing & Lead Generation",
 };
+
+const BLACK_BRAND = "Black Brand Consultation";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -457,6 +460,17 @@ export function Contact() {
                     </p>
                   )}
                 </div>
+                {form.area === BLACK_BRAND && (
+                  <a
+                    href={EXTERNAL.blackBrandBooking}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-(--joat-gold) text-(--joat-navy-deep) font-bold hover:brightness-110 transition-all"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    Book your 1-hour slot
+                  </a>
+                )}
                 {form.area === "Other" && (
                   <Field
                     label="Tell us what your inquiry is about"
