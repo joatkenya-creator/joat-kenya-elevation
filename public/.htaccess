@@ -12,6 +12,13 @@ Options -Indexes
   RewriteEngine On
   RewriteBase /
 
+  # joatkenya.com shares this docroot: 301 it (and www.joat-global.com) to the
+  # canonical https://joat-global.com, keeping the path. Lives here so a deploy
+  # that overwrites the server's .htaccess can't drop it.
+  RewriteCond %{HTTP_HOST} ^(www\.)?joatkenya\.com$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^www\.joat-global\.com$ [NC]
+  RewriteRule ^ https://joat-global.com%{REQUEST_URI} [L,R=301]
+
   # Force HTTPS. Must be the first rule: the SPA fallback below ends with [L],
   # so a redirect placed after it is never reached.
   RewriteCond %{HTTPS} off
